@@ -529,6 +529,21 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
   .nav-item.active{box-shadow:inset 0 -3px 0 var(--cyan)}
   .nav-ico{width:28px;height:28px}
 }
+/* 合作協議、需求紀錄 */
+.pipe{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pipe-step{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font:inherit;color:var(--text);box-shadow:var(--shadow)}
+.pipe-step:hover{border-color:var(--accent)}
+.pipe-step.active{border-color:var(--accent);background:#e8f0fe}
+.pipe-n{font-weight:700;font-size:16px;color:var(--accent-2);min-width:16px;text-align:center}
+.pipe-step.done .pipe-n{color:var(--ok)}
+.pipe-step.warn .pipe-n{color:var(--warn)}
+.pipe-l{font-size:13px}
+.hist{list-style:none;margin:0;padding:0;max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.hist li{padding:8px 12px;border-bottom:1px solid var(--line)}
+.hist li:last-child{border-bottom:0}
+.hist li.from-user{background:#fbf7ec}
+.ro{padding:9px 0;min-height:38px}
+.pre{white-space:pre-wrap;word-break:break-word}
 </style>
 
   </head>
@@ -715,7 +730,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 
 
   /* ================= 通用範本：計畫資訊、外觀與模組 ================= */
-  var PM_FALLBACK = {"app.subtitle": {"zh": "報名、審查與行程管理", "en": "Applications, reviews and schedules"}, "set.tab.program": {"zh": "計畫資訊與外觀", "en": "Program and branding"}, "set.tab.terms": {"zh": "名詞對照", "en": "Terminology"}, "set.tab.texts": {"zh": "介面文字", "en": "Interface text"}, "set.tab.modules": {"zh": "選單與模組", "en": "Menu and modules"}, "pm.prog.title": {"zh": "計畫資訊", "en": "Program information"}, "pm.prog.desc": {"zh": "以下資訊會顯示於網站標題、登入頁及系統寄出的信件。", "en": "Shown in the site title, the sign-in page and emails sent by the system."}, "pm.f.PROGRAM_NAME_ZH": {"zh": "計畫名稱（中文）", "en": "Program name (Chinese)"}, "pm.f.PROGRAM_NAME_EN": {"zh": "計畫名稱（英文）", "en": "Program name (English)"}, "pm.f.PROGRAM_SHORT": {"zh": "簡稱", "en": "Short name"}, "pm.h.PROGRAM_SHORT": {"zh": "用於信件主旨標籤、標誌與行事曆檔名，例如 PMP。", "en": "Used as the email subject tag, the logo and calendar file names, e.g. PMP."}, "pm.f.PROGRAM_ORG": {"zh": "主辦單位", "en": "Organizer"}, "pm.h.PROGRAM_ORG": {"zh": "顯示於登入頁，並作為新增承辦人員時的預設單位。", "en": "Shown on the sign-in page and used as the default unit for new coordinators."}, "pm.f.PROGRAM_SIGN_ZH": {"zh": "信件署名（中文）", "en": "Email signature (Chinese)"}, "pm.f.PROGRAM_SIGN_EN": {"zh": "信件署名（英文）", "en": "Email signature (English)"}, "pm.h.PROGRAM_SIGN": {"zh": "未填寫時使用「計畫名稱＋計畫辦公室」。", "en": "Leave blank to use the program name followed by Program Office."}, "pm.f.PIC_PWD_PREFIX": {"zh": "承辦人員預設密碼前綴", "en": "Coordinator default password prefix"}, "pm.h.PIC_PWD_PREFIX": {"zh": "2 至 12 個英數字，預設為 pm。新增或重設承辦人員帳號時，預設密碼為前綴加上帳號。", "en": "2 to 12 letters or digits, pm by default. New or reset coordinator accounts get the prefix followed by the username."}, "pm.f.CONTACT_EMAIL": {"zh": "聯絡信箱", "en": "Contact email"}, "pm.brand.title": {"zh": "外觀與品牌", "en": "Look and branding"}, "pm.f.BRAND_PRIMARY": {"zh": "主色", "en": "Primary color"}, "pm.h.BRAND_PRIMARY": {"zh": "用於頁首、按鈕及登入頁背景。", "en": "Used for the header, buttons and the sign-in background."}, "pm.f.BRAND_ACCENT": {"zh": "強調色", "en": "Accent color"}, "pm.h.BRAND_ACCENT": {"zh": "用於標誌點綴、選單標示及副標題。", "en": "Used for logo highlights, the active menu marker and subtitles."}, "pm.f.BRAND_FONT": {"zh": "字型", "en": "Font"}, "pm.f.BRAND_LOGO_TEXT": {"zh": "標誌文字", "en": "Logo text"}, "pm.h.BRAND_LOGO_TEXT": {"zh": "未填寫時使用簡稱；建議 2 至 6 個字元。", "en": "Leave blank to use the short name; 2 to 6 characters work best."}, "pm.f.BRAND_FOOTER_ZH": {"zh": "頁尾文字（中文）", "en": "Footer text (Chinese)"}, "pm.f.BRAND_FOOTER_EN": {"zh": "頁尾文字（英文）", "en": "Footer text (English)"}, "pm.font.default": {"zh": "微軟正黑體（預設）", "en": "Microsoft JhengHei (default)"}, "pm.font.noto": {"zh": "思源黑體", "en": "Noto Sans TC"}, "pm.font.serif": {"zh": "明體", "en": "Serif"}, "pm.font.system": {"zh": "系統預設字型", "en": "System font"}, "pm.color_default": {"zh": "使用預設色", "en": "Use default color"}, "pm.preview": {"zh": "預覽", "en": "Preview"}, "pm.saved": {"zh": "已儲存，網站已套用新設定。", "en": "Saved. The site now uses the new settings."}, "pm.reset": {"zh": "恢復預設", "en": "Restore default"}, "pm.edit": {"zh": "修改", "en": "Edit"}, "pm.terms.desc": {"zh": "介面文字與信件中的角色及對象名稱會依此處設定顯示，例如將「用戶」改為「學員」或「廠商」。未填寫的欄位使用預設值。", "en": "Role and audience names in the interface and emails follow these settings, for example Users can become Trainees or Vendors. Blank fields use the default."}, "pm.terms.col.item": {"zh": "項目", "en": "Item"}, "pm.terms.col.zh": {"zh": "中文", "en": "Chinese"}, "pm.terms.col.en": {"zh": "英文（單數）", "en": "English (singular)"}, "pm.terms.col.pl": {"zh": "英文（複數）", "en": "English (plural)"}, "pm.term.user": {"zh": "參與對象", "en": "Participants"}, "pm.term.pic": {"zh": "承辦窗口", "en": "Coordinators"}, "pm.term.reviewer": {"zh": "審查人員", "en": "Reviewers"}, "pm.term.member": {"zh": "團隊成員", "en": "Team members"}, "pm.term.partner": {"zh": "媒合對照對象", "en": "Matching partners"}, "pm.term.org": {"zh": "單位", "en": "Organizations"}, "pm.term.localtime": {"zh": "時區說明", "en": "Time zone label"}, "pm.texts.desc": {"zh": "可逐條修改網站上的文字。文字中的 {{T.user}} 等標記會依名詞對照替換，修改時請保留。", "en": "Edit any text on the site. Markers such as {{T.user}} are replaced by the terminology settings, so keep them when editing."}, "pm.texts.search": {"zh": "搜尋代碼或文字", "en": "Search by key or text"}, "pm.texts.changed_only": {"zh": "只顯示已修改的項目", "en": "Show changed items only"}, "pm.texts.count": {"zh": "符合 {{n}} 筆，顯示前 {{m}} 筆", "en": "{{n}} matches, showing the first {{m}}"}, "pm.texts.default": {"zh": "預設", "en": "Default"}, "pm.texts.changed": {"zh": "已修改", "en": "Changed"}, "pm.mod.desc": {"zh": "關閉的模組會從所有角色的選單移除。選單名稱可在此改寫，留白則使用預設名稱。", "en": "Disabled modules are removed from every role's menu. You can rename menu items here; leave blank to use the default name."}, "pm.mod.col.module": {"zh": "模組", "en": "Module"}, "pm.mod.col.roles": {"zh": "使用角色", "en": "Used by"}, "pm.mod.col.on": {"zh": "啟用", "en": "On"}, "pm.mod.col.name_zh": {"zh": "選單名稱（中文）", "en": "Menu name (Chinese)"}, "pm.mod.col.name_en": {"zh": "選單名稱（英文）", "en": "Menu name (English)"}, "pm.mod.fixed": {"zh": "首頁與設定固定顯示。", "en": "Home and Settings are always shown."}, "regset.type.file": {"zh": "上傳檔案", "en": "File upload"}, "regset.cond": {"zh": "顯示條件", "en": "Show this question when"}, "regset.cond.none": {"zh": "一律顯示", "en": "Always show"}, "regset.cond.filled": {"zh": "已填答", "en": "is answered"}, "regset.cond.eq": {"zh": "為下列任一選項", "en": "is one of"}, "regset.cond.neq": {"zh": "不是下列選項", "en": "is not one of"}, "regset.cond.vals_ph": {"zh": "多個值請以逗號分隔", "en": "Separate values with commas"}, "regset.cond.badge": {"zh": "條件題", "en": "Conditional"}, "regset.cond.hint": {"zh": "條件不成立時，此題不會顯示，也不需填寫。", "en": "When the condition is not met, the question is hidden and not required."}, "regset.file_hint": {"zh": "填寫者上傳的檔案會列入報名附件，並計入檔案數量與大小上限。", "en": "Uploaded files are saved with the application attachments and count toward the file limits."}, "regset.mail_title": {"zh": "報名成功信", "en": "Confirmation email"}, "regset.mail_on": {"zh": "報名完成後寄信給聯絡人", "en": "Email the contact person after they apply"}, "regset.mail_hint": {"zh": "信件主旨前會自動加上計畫簡稱。點選變數可插入內容，寄出時會替換為實際資料。", "en": "The program short name is added before the subject. Click a variable to insert it; it is replaced with real data when sent."}, "bulk.btn": {"zh": "寄送通知", "en": "Send email"}, "bulk.title": {"zh": "寄送通知給選取的對象", "en": "Send email to selected"}, "bulk.selected": {"zh": "已選取 {{n}} 筆", "en": "{{n}} selected"}, "bulk.template": {"zh": "套用範本", "en": "Template"}, "bulk.no_tpl": {"zh": "不使用範本", "en": "No template"}, "bulk.cc": {"zh": "副本", "en": "Cc"}, "bulk.hint": {"zh": "每位收件對象會分別收到一封信，回覆會寄到您的信箱。變數會依各收件對象的資料替換。", "en": "Each recipient gets a separate email, and replies go to your mailbox. Variables are filled in for each recipient."}, "bulk.mode.off": {"zh": "目前寄信模式為「不寄信」，系統只會記錄，不會實際寄出。", "en": "Mail mode is Off, so emails are logged but not sent."}, "bulk.mode.test": {"zh": "目前寄信模式為「測試」，所有信件會改寄到測試信箱。", "en": "Mail mode is Test, so all emails go to the test address."}, "bulk.send": {"zh": "寄出", "en": "Send"}, "bulk.confirm_btn": {"zh": "確認寄給 {{n}} 筆", "en": "Confirm sending to {{n}}"}, "bulk.done": {"zh": "已寄出 {{n}} 封。", "en": "{{n}} emails sent."}, "bulk.done_off": {"zh": "已記錄 {{n}} 封，因寄信模式為「不寄信」，並未實際寄出。", "en": "{{n}} emails logged. None were sent because mail mode is Off."}, "bulk.no_email": {"zh": "沒有聯絡信箱：", "en": "No email address: "}, "bulk.failed": {"zh": "寄送失敗：", "en": "Failed: "}, "bulk.need_subject": {"zh": "請填寫主旨", "en": "Please enter a subject"}, "bulk.pick_all": {"zh": "全選", "en": "Select all"}};
+  var PM_FALLBACK = {"app.subtitle": {"zh": "報名、審查與行程管理", "en": "Applications, reviews and schedules"}, "set.tab.program": {"zh": "計畫資訊與外觀", "en": "Program and branding"}, "set.tab.terms": {"zh": "名詞對照", "en": "Terminology"}, "set.tab.texts": {"zh": "介面文字", "en": "Interface text"}, "set.tab.modules": {"zh": "選單與模組", "en": "Menu and modules"}, "pm.prog.title": {"zh": "計畫資訊", "en": "Program information"}, "pm.prog.desc": {"zh": "以下資訊會顯示於網站標題、登入頁及系統寄出的信件。", "en": "Shown in the site title, the sign-in page and emails sent by the system."}, "pm.f.PROGRAM_NAME_ZH": {"zh": "計畫名稱（中文）", "en": "Program name (Chinese)"}, "pm.f.PROGRAM_NAME_EN": {"zh": "計畫名稱（英文）", "en": "Program name (English)"}, "pm.f.PROGRAM_SHORT": {"zh": "簡稱", "en": "Short name"}, "pm.h.PROGRAM_SHORT": {"zh": "用於信件主旨標籤、標誌與行事曆檔名，例如 PMP。", "en": "Used as the email subject tag, the logo and calendar file names, e.g. PMP."}, "pm.f.PROGRAM_ORG": {"zh": "主辦單位", "en": "Organizer"}, "pm.h.PROGRAM_ORG": {"zh": "顯示於登入頁，並作為新增承辦人員時的預設單位。", "en": "Shown on the sign-in page and used as the default unit for new coordinators."}, "pm.f.PROGRAM_SIGN_ZH": {"zh": "信件署名（中文）", "en": "Email signature (Chinese)"}, "pm.f.PROGRAM_SIGN_EN": {"zh": "信件署名（英文）", "en": "Email signature (English)"}, "pm.h.PROGRAM_SIGN": {"zh": "未填寫時使用「計畫名稱＋計畫辦公室」。", "en": "Leave blank to use the program name followed by Program Office."}, "pm.f.PIC_PWD_PREFIX": {"zh": "承辦人員預設密碼前綴", "en": "Coordinator default password prefix"}, "pm.h.PIC_PWD_PREFIX": {"zh": "2 至 12 個英數字，預設為 pm。新增或重設承辦人員帳號時，預設密碼為前綴加上帳號。", "en": "2 to 12 letters or digits, pm by default. New or reset coordinator accounts get the prefix followed by the username."}, "pm.f.CONTACT_EMAIL": {"zh": "聯絡信箱", "en": "Contact email"}, "pm.brand.title": {"zh": "外觀與品牌", "en": "Look and branding"}, "pm.f.BRAND_PRIMARY": {"zh": "主色", "en": "Primary color"}, "pm.h.BRAND_PRIMARY": {"zh": "用於頁首、按鈕及登入頁背景。", "en": "Used for the header, buttons and the sign-in background."}, "pm.f.BRAND_ACCENT": {"zh": "強調色", "en": "Accent color"}, "pm.h.BRAND_ACCENT": {"zh": "用於標誌點綴、選單標示及副標題。", "en": "Used for logo highlights, the active menu marker and subtitles."}, "pm.f.BRAND_FONT": {"zh": "字型", "en": "Font"}, "pm.f.BRAND_LOGO_TEXT": {"zh": "標誌文字", "en": "Logo text"}, "pm.h.BRAND_LOGO_TEXT": {"zh": "未填寫時使用簡稱；建議 2 至 6 個字元。", "en": "Leave blank to use the short name; 2 to 6 characters work best."}, "pm.f.BRAND_FOOTER_ZH": {"zh": "頁尾文字（中文）", "en": "Footer text (Chinese)"}, "pm.f.BRAND_FOOTER_EN": {"zh": "頁尾文字（英文）", "en": "Footer text (English)"}, "pm.font.default": {"zh": "微軟正黑體（預設）", "en": "Microsoft JhengHei (default)"}, "pm.font.noto": {"zh": "思源黑體", "en": "Noto Sans TC"}, "pm.font.serif": {"zh": "明體", "en": "Serif"}, "pm.font.system": {"zh": "系統預設字型", "en": "System font"}, "pm.color_default": {"zh": "使用預設色", "en": "Use default color"}, "pm.preview": {"zh": "預覽", "en": "Preview"}, "pm.saved": {"zh": "已儲存，網站已套用新設定。", "en": "Saved. The site now uses the new settings."}, "pm.reset": {"zh": "恢復預設", "en": "Restore default"}, "pm.edit": {"zh": "修改", "en": "Edit"}, "pm.terms.desc": {"zh": "介面文字與信件中的角色及對象名稱會依此處設定顯示，例如將「用戶」改為「學員」或「廠商」。未填寫的欄位使用預設值。", "en": "Role and audience names in the interface and emails follow these settings, for example Users can become Trainees or Vendors. Blank fields use the default."}, "pm.terms.col.item": {"zh": "項目", "en": "Item"}, "pm.terms.col.zh": {"zh": "中文", "en": "Chinese"}, "pm.terms.col.en": {"zh": "英文（單數）", "en": "English (singular)"}, "pm.terms.col.pl": {"zh": "英文（複數）", "en": "English (plural)"}, "pm.term.user": {"zh": "參與對象", "en": "Participants"}, "pm.term.pic": {"zh": "承辦窗口", "en": "Coordinators"}, "pm.term.reviewer": {"zh": "審查人員", "en": "Reviewers"}, "pm.term.member": {"zh": "團隊成員", "en": "Team members"}, "pm.term.partner": {"zh": "媒合對照對象", "en": "Matching partners"}, "pm.term.org": {"zh": "單位", "en": "Organizations"}, "pm.term.localtime": {"zh": "時區說明", "en": "Time zone label"}, "pm.texts.desc": {"zh": "可逐條修改網站上的文字。文字中的 {{T.user}} 等標記會依名詞對照替換，修改時請保留。", "en": "Edit any text on the site. Markers such as {{T.user}} are replaced by the terminology settings, so keep them when editing."}, "pm.texts.search": {"zh": "搜尋代碼或文字", "en": "Search by key or text"}, "pm.texts.changed_only": {"zh": "只顯示已修改的項目", "en": "Show changed items only"}, "pm.texts.count": {"zh": "符合 {{n}} 筆，顯示前 {{m}} 筆", "en": "{{n}} matches, showing the first {{m}}"}, "pm.texts.default": {"zh": "預設", "en": "Default"}, "pm.texts.changed": {"zh": "已修改", "en": "Changed"}, "pm.mod.desc": {"zh": "關閉的模組會從所有角色的選單移除。選單名稱可在此改寫，留白則使用預設名稱。", "en": "Disabled modules are removed from every role's menu. You can rename menu items here; leave blank to use the default name."}, "pm.mod.col.module": {"zh": "模組", "en": "Module"}, "pm.mod.col.roles": {"zh": "使用角色", "en": "Used by"}, "pm.mod.col.on": {"zh": "啟用", "en": "On"}, "pm.mod.col.name_zh": {"zh": "選單名稱（中文）", "en": "Menu name (Chinese)"}, "pm.mod.col.name_en": {"zh": "選單名稱（英文）", "en": "Menu name (English)"}, "pm.mod.fixed": {"zh": "首頁與設定固定顯示。", "en": "Home and Settings are always shown."}, "regset.type.file": {"zh": "上傳檔案", "en": "File upload"}, "regset.cond": {"zh": "顯示條件", "en": "Show this question when"}, "regset.cond.none": {"zh": "一律顯示", "en": "Always show"}, "regset.cond.filled": {"zh": "已填答", "en": "is answered"}, "regset.cond.eq": {"zh": "為下列任一選項", "en": "is one of"}, "regset.cond.neq": {"zh": "不是下列選項", "en": "is not one of"}, "regset.cond.vals_ph": {"zh": "多個值請以逗號分隔", "en": "Separate values with commas"}, "regset.cond.badge": {"zh": "條件題", "en": "Conditional"}, "regset.cond.hint": {"zh": "條件不成立時，此題不會顯示，也不需填寫。", "en": "When the condition is not met, the question is hidden and not required."}, "regset.file_hint": {"zh": "填寫者上傳的檔案會列入報名附件，並計入檔案數量與大小上限。", "en": "Uploaded files are saved with the application attachments and count toward the file limits."}, "regset.mail_title": {"zh": "報名成功信", "en": "Confirmation email"}, "regset.mail_on": {"zh": "報名完成後寄信給聯絡人", "en": "Email the contact person after they apply"}, "regset.mail_hint": {"zh": "信件主旨前會自動加上計畫簡稱。點選變數可插入內容，寄出時會替換為實際資料。", "en": "The program short name is added before the subject. Click a variable to insert it; it is replaced with real data when sent."}, "bulk.btn": {"zh": "寄送通知", "en": "Send email"}, "bulk.title": {"zh": "寄送通知給選取的對象", "en": "Send email to selected"}, "bulk.selected": {"zh": "已選取 {{n}} 筆", "en": "{{n}} selected"}, "bulk.template": {"zh": "套用範本", "en": "Template"}, "bulk.no_tpl": {"zh": "不使用範本", "en": "No template"}, "bulk.cc": {"zh": "副本", "en": "Cc"}, "bulk.hint": {"zh": "每位收件對象會分別收到一封信，回覆會寄到您的信箱。變數會依各收件對象的資料替換。", "en": "Each recipient gets a separate email, and replies go to your mailbox. Variables are filled in for each recipient."}, "bulk.mode.off": {"zh": "目前寄信模式為「不寄信」，系統只會記錄，不會實際寄出。", "en": "Mail mode is Off, so emails are logged but not sent."}, "bulk.mode.test": {"zh": "目前寄信模式為「測試」，所有信件會改寄到測試信箱。", "en": "Mail mode is Test, so all emails go to the test address."}, "bulk.send": {"zh": "寄出", "en": "Send"}, "bulk.confirm_btn": {"zh": "確認寄給 {{n}} 筆", "en": "Confirm sending to {{n}}"}, "bulk.done": {"zh": "已寄出 {{n}} 封。", "en": "{{n}} emails sent."}, "bulk.done_off": {"zh": "已記錄 {{n}} 封，因寄信模式為「不寄信」，並未實際寄出。", "en": "{{n}} emails logged. None were sent because mail mode is Off."}, "bulk.no_email": {"zh": "沒有聯絡信箱：", "en": "No email address: "}, "bulk.failed": {"zh": "寄送失敗：", "en": "Failed: "}, "bulk.need_subject": {"zh": "請填寫主旨", "en": "Please enter a subject"}, "bulk.pick_all": {"zh": "全選", "en": "Select all"}, "nav.agreements": {"zh": "合作協議", "en": "Agreements"}, "nav.requests": {"zh": "需求紀錄", "en": "Requests"}, "agr.stages": {"zh": "階段設定", "en": "Stages"}, "agr.export": {"zh": "匯出 CSV", "en": "Export CSV"}, "agr.add": {"zh": "新增合作協議", "en": "New agreement"}, "agr.edit": {"zh": "編輯合作協議", "en": "Edit agreement"}, "agr.desc": {"zh": "追蹤與各對象簽訂合作備忘錄（MOU）或其他協議的進度。點選上方階段可篩選，變更階段時會自動記錄歷程。", "en": "Track memoranda of understanding (MOUs) and other agreements. Click a stage above to filter; stage changes are logged automatically."}, "agr.search": {"zh": "搜尋對象、名稱或簽約單位", "en": "Search party, title or counterpart"}, "agr.all_stages": {"zh": "全部階段", "en": "All stages"}, "agr.all_owners": {"zh": "全部負責人員", "en": "All owners"}, "agr.mine": {"zh": "只看我負責的", "en": "Mine only"}, "agr.soon": {"zh": "60 天內到期", "en": "Expiring in 60 days"}, "agr.count": {"zh": "顯示 {{n}} 筆，共 {{m}} 筆", "en": "Showing {{n}} of {{m}}"}, "agr.none": {"zh": "尚無合作協議，請按「新增合作協議」建立第一筆。", "en": "No agreements yet. Click New agreement to add one."}, "agr.no_match": {"zh": "沒有符合條件的資料", "en": "No matching records"}, "agr.expired": {"zh": "已到期", "en": "Expired"}, "agr.expire_in": {"zh": "{{n}} 天後到期", "en": "Expires in {{n}} days"}, "agr.external": {"zh": "非參與對象", "en": "Not a participant"}, "agr.doc": {"zh": "文件", "en": "Document"}, "agr.pick_party": {"zh": "請選擇", "en": "Select"}, "agr.party_other": {"zh": "其他單位（手動輸入）", "en": "Other organization (type a name)"}, "agr.party_name": {"zh": "單位名稱", "en": "Organization name"}, "agr.title_ph": {"zh": "例如：合作備忘錄、保密協議", "en": "e.g. MOU, NDA"}, "agr.partner_ph": {"zh": "例如：簽約的大學、法人或企業", "en": "e.g. university, institute or company signing"}, "agr.no_owner": {"zh": "未指定", "en": "Unassigned"}, "agr.stage_note": {"zh": "本次進度說明", "en": "Progress note"}, "agr.stage_note_ph": {"zh": "會記錄於歷程，例如：已寄出草約", "en": "Saved to the history, e.g. draft sent"}, "agr.note": {"zh": "備註", "en": "Notes"}, "agr.doc_url": {"zh": "文件連結", "en": "Document link"}, "agr.history": {"zh": "歷程", "en": "History"}, "agr.need_party": {"zh": "請選擇對象或填寫單位名稱", "en": "Select a party or enter an organization name"}, "agr.need_title": {"zh": "請填寫名稱", "en": "Please enter a title"}, "agr.bad_url": {"zh": "文件連結須以 https:// 開頭", "en": "The document link must start with https://"}, "agr.stages_hint": {"zh": "可調整階段名稱與順序。勾選「完成」的階段代表協議已生效，會以綠色顯示。已使用中的階段請勿刪除。", "en": "Rename or reorder the stages. Stages marked Done mean the agreement is in effect and show in green. Do not delete stages that are in use."}, "agr.stage_done": {"zh": "完成", "en": "Done"}, "agr.stage_add": {"zh": "新增階段", "en": "Add stage"}, "agr.del_confirm": {"zh": "確定要刪除「{{name}}」嗎？", "en": "Delete \"{{name}}\"?"}, "agr.deleted": {"zh": "已刪除", "en": "Deleted"}, "agr.col.party": {"zh": "對象", "en": "Party"}, "agr.col.title": {"zh": "名稱", "en": "Title"}, "agr.col.partner": {"zh": "簽約單位", "en": "Counterpart"}, "agr.col.stage": {"zh": "階段", "en": "Stage"}, "agr.col.owner": {"zh": "負責人員", "en": "Owner"}, "agr.col.start": {"zh": "開始洽談日", "en": "Start date"}, "agr.col.signed": {"zh": "簽署日", "en": "Signed"}, "agr.col.expire": {"zh": "到期日", "en": "Expires"}, "ls.need_one": {"zh": "請至少保留一個項目", "en": "Keep at least one item"}, "req.cats": {"zh": "分類設定", "en": "Categories"}, "req.cats_hint": {"zh": "可調整需求分類的名稱與順序。已使用中的分類請勿刪除。", "en": "Rename or reorder request categories. Do not delete categories that are in use."}, "req.cat_add": {"zh": "新增分類", "en": "Add category"}, "req.add": {"zh": "新增需求", "en": "New request"}, "req.add_user": {"zh": "提出需求", "en": "Submit a request"}, "req.desc": {"zh": "集中記錄各對象提出的需求與處理情形。對象也可自行在網站提出需求，系統會通知負責窗口。", "en": "Keep every request and its handling in one place. Participants can also submit requests on the site, and their coordinators are notified."}, "req.desc_user": {"zh": "有任何需要協助的事項，例如市場拓展、募資或場域測試，都可以在這裡提出，計畫團隊會回覆處理情形。", "en": "Tell us what you need help with, such as market access, fundraising or field testing. The program team will reply here."}, "req.search": {"zh": "搜尋編號、對象、標題或內容", "en": "Search ID, party, title or details"}, "req.all_cats": {"zh": "全部分類", "en": "All categories"}, "req.none": {"zh": "尚無需求紀錄", "en": "No requests yet"}, "req.none_user": {"zh": "您尚未提出需求", "en": "You have not submitted any requests"}, "req.handle": {"zh": "處理", "en": "Handle"}, "req.view": {"zh": "查看", "en": "View"}, "req.no_cat": {"zh": "未分類", "en": "Uncategorized"}, "req.title_ph": {"zh": "簡述需求，例如：希望媒合歐洲通路夥伴", "en": "Summarize the request, e.g. looking for distribution partners in Europe"}, "req.detail": {"zh": "詳細說明", "en": "Details"}, "req.detail_ph": {"zh": "背景、期望的協助方式與時程", "en": "Background, the help you need and timing"}, "req.reply": {"zh": "回覆", "en": "Reply"}, "req.reply_ph": {"zh": "對象可看到此回覆", "en": "Visible to the participant"}, "req.no_reply": {"zh": "尚未回覆", "en": "No reply yet"}, "req.log": {"zh": "處理紀錄", "en": "Activity"}, "req.comment": {"zh": "新增留言", "en": "Add a comment"}, "req.comment_ph": {"zh": "留言會顯示在處理紀錄中", "en": "Shown in the activity log"}, "req.submit": {"zh": "送出", "en": "Submit"}, "req.need_party": {"zh": "請選擇對象", "en": "Select a participant"}, "req.sent": {"zh": "已送出，計畫團隊會儘快回覆。", "en": "Submitted. The program team will reply soon."}, "req.del_confirm": {"zh": "確定要刪除「{{name}}」嗎？", "en": "Delete \"{{name}}\"?"}, "req.col.id": {"zh": "編號", "en": "ID"}, "req.col.party": {"zh": "對象", "en": "Participant"}, "req.col.cat": {"zh": "分類", "en": "Category"}, "req.col.title": {"zh": "標題", "en": "Title"}, "req.col.status": {"zh": "狀態", "en": "Status"}, "req.col.created": {"zh": "提出時間", "en": "Submitted"}, "req.col.reply": {"zh": "回覆", "en": "Reply"}, "req.st.OPEN": {"zh": "待處理", "en": "Open"}, "req.st.IN_PROGRESS": {"zh": "處理中", "en": "In progress"}, "req.st.DONE": {"zh": "已完成", "en": "Done"}, "req.st.CLOSED": {"zh": "已結案", "en": "Closed"}, "agr.title": {"zh": "名稱", "en": "Title"}, "agr.company": {"zh": "單位名稱", "en": "Organization name"}, "req.title": {"zh": "標題", "en": "Title"}, "req.startup": {"zh": "對象", "en": "Participant"}, "agr.col.updated": {"zh": "更新時間", "en": "Updated"}, "agr.col.actions": {"zh": "操作", "en": "Actions"}, "agr.saved": {"zh": "已儲存", "en": "Saved"}};
   var PM_FONTS = {
     '': '"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',
     noto: '"Noto Sans TC","Microsoft JhengHei","微軟正黑體","PingFang TC",-apple-system,"Segoe UI",Roboto,Arial,sans-serif',
@@ -955,7 +970,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     upload: '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14.5v3A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-3"/>',
     users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c2 .7 3.2 2.5 3.5 5.2"/>',
     sliders: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
-    bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'
+    bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    agreement: '<path d="M6.5 3H14l5 5v11.5A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z"/><path d="M14 3v5h5"/><path d="M8 17c1-1.6 1.8-1.6 2.4 0 .5 1.3 1.2 1.3 2 0M14 17h2"/><path d="M8.5 11h5"/>',
+    inbox: '<path d="M3.5 13.5 6 5h12l2.5 8.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19z"/><path d="M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5"/>'
   };
   function svgIco(name) {
     return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
@@ -971,6 +988,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     { id: 'schedule', ico: 'calendar', roles: ['PIC', 'STARTUP'] },
     { id: 'meetings', ico: 'chat', roles: ['PIC', 'STARTUP'] },
     { id: 'matching', ico: 'nodes', roles: ['PIC'] },
+    { id: 'agreements', ico: 'agreement', roles: ['PIC'] },
+    { id: 'requests', ico: 'inbox', roles: ['PIC', 'STARTUP'] },
     { id: 'review', ico: 'star', roles: ['REVIEWER'] },
     { id: 'myapp', ico: 'file', roles: ['STARTUP'] },
     { id: 'submit', ico: 'upload', roles: ['STARTUP'] },
@@ -1085,6 +1104,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     if (S.view === 'schedule') return viewSchedule(main);
     if (S.view === 'meetings') return viewMeetings(main);
     if (S.view === 'matching') return viewMatching(main);
+    if (S.view === 'agreements') return viewAgreements(main);
+    if (S.view === 'requests') return viewRequests(main);
     if (S.view === 'templates') { S.setTab = 'templates'; S.view = 'settings'; }
     if (S.view === 'site' || S.view === 'password') { S.setTab = S.view === 'site' ? 'site' : 'personal'; S.view = 'settings'; }
     if (S.view === 'settings') return viewSettings(main);
@@ -4739,6 +4760,283 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
   try { google.script.history.setChangeHandler(function (e) { restoreNav(e.state); }); } catch (e) {}
 
   /* ---------- 共用視窗 ---------- */
+  /* ================= 通用範本：合作協議追蹤、需求紀錄 ================= */
+  function lbl(list, k) {
+    var it = (list || []).filter(function (x) { return x.k === k; })[0];
+    return it ? (S.lang === 'zh' ? it.zh : it.en) : (k || '');
+  }
+  function d10(s) { return String(s || '').slice(0, 10); }
+  function todayStr() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+  function daysTo(s) { if (!/^\d{4}-\d{2}-\d{2}/.test(String(s || ''))) return null; return Math.round((new Date(d10(s) + 'T00:00:00') - new Date(todayStr() + 'T00:00:00')) / 86400000); }
+  function csvDownload(name, rows) {
+    var csv = rows.map(function (r) { return r.map(function (v) { v = String(v === undefined || v === null ? '' : v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\r\n');
+    var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function picName(list, id) { var p = (list || []).filter(function (x) { return x.id === id; })[0]; return p ? p.name : ''; }
+  function optList(list, sel, emptyLabel) {
+    return (emptyLabel !== undefined ? '<option value="">' + esc(emptyLabel) + '</option>' : '') + (list || []).map(function (x) {
+      var v = x.k !== undefined ? x.k : x.id, txt = x.k !== undefined ? (S.lang === 'zh' ? x.zh : x.en) : (x.name + (x.year ? '（' + x.year + '）' : ''));
+      return '<option value="' + esc(v) + '"' + (String(sel) === String(v) ? ' selected' : '') + '>' + esc(txt) + '</option>';
+    }).join('');
+  }
+  function validUrl(v) { return !v || /^https:\/\/[^\s"'<>]+$/.test(v); }
+
+  /* ----- 合作協議（MOU）追蹤 ----- */
+  S.agrFilter = { q: '', stage: '', owner: '', mine: false, soon: false };
+  function viewAgreements(main) {
+    main.innerHTML = '<div class="page-head"><h1>' + esc(t('nav.agreements')) + '</h1><div class="actions">' +
+      '<button class="btn btn-secondary btn-sm" data-act="agr-stages">' + esc(t('agr.stages')) + '</button>' +
+      '<button class="btn btn-secondary btn-sm" data-act="agr-export">' + esc(t('agr.export')) + '</button>' +
+      '<button class="btn" data-act="agr-new">+ ' + esc(t('agr.add')) + '</button></div></div>' +
+      '<p class="hint" style="margin-top:0">' + esc(t('agr.desc')) + '</p>' +
+      '<div id="agr-pipe" class="pipe"></div><div class="toolbar" id="agr-toolbar"></div>' +
+      '<div id="agr-table"><div class="empty"><div class="spinner" style="margin:0 auto"></div></div></div>';
+    swr('agr.list', {}, function (d) { S.agr = d; drawAgrToolbar(); drawAgr(); },
+      function (e) { $('#agr-table').innerHTML = '<div class="card empty">' + esc(errMsg(e)) + '</div>'; });
+  }
+  function agrSoon(x) { var n = daysTo(x.ExpireDate); return n !== null && n <= 60; }
+  function drawAgrToolbar() {
+    var d = S.agr, f = S.agrFilter;
+    $('#agr-toolbar').innerHTML = '<input type="search" id="agr-q" placeholder="' + esc(t('agr.search')) + '" value="' + esc(f.q) + '">' +
+      '<select id="agr-stage">' + optList(d.stages, f.stage, t('agr.all_stages')) + '</select>' +
+      '<select id="agr-owner">' + optList(d.pics, f.owner, t('agr.all_owners')) + '</select>' +
+      '<label class="check"><input type="checkbox" id="agr-mine"' + (f.mine ? ' checked' : '') + '>' + esc(t('agr.mine')) + '</label>' +
+      '<label class="check"><input type="checkbox" id="agr-soon"' + (f.soon ? ' checked' : '') + '>' + esc(t('agr.soon')) + '</label>' +
+      '<span class="muted small" id="agr-count"></span>';
+    $('#agr-q').addEventListener('input', function (e) { f.q = e.target.value; drawAgr(); });
+    $('#agr-stage').addEventListener('change', function (e) { f.stage = e.target.value; drawAgr(); });
+    $('#agr-owner').addEventListener('change', function (e) { f.owner = e.target.value; drawAgr(); });
+    $('#agr-mine').addEventListener('change', function (e) { f.mine = e.target.checked; drawAgr(); });
+    $('#agr-soon').addEventListener('change', function (e) { f.soon = e.target.checked; drawAgr(); });
+  }
+  function agrShown() {
+    var d = S.agr, f = S.agrFilter, q = f.q.trim().toLowerCase();
+    return d.items.filter(function (x) {
+      if (f.stage && x.Stage !== f.stage) return false;
+      if (f.owner && x.OwnerAccountID !== f.owner) return false;
+      if (f.mine && x.OwnerAccountID !== S.me.AccountID) return false;
+      if (f.soon && !agrSoon(x)) return false;
+      if (q && [x.StartupName, x.CompanyText, x.Title, x.Partner, x.Note].join(' ').toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function expBadge(s) {
+    var n = daysTo(s); if (n === null) return esc(d10(s));
+    var cls = n < 0 ? 'danger' : n <= 60 ? 'warn' : '';
+    return cls ? '<span class="badge ' + cls + '" title="' + esc(n < 0 ? t('agr.expired') : t('agr.expire_in', { n: n })) + '">' + esc(d10(s)) + '</span>' : esc(d10(s));
+  }
+  function stageBadge(stages, k) {
+    var i = -1; (stages || []).forEach(function (s, j) { if (s.k === k) i = j; });
+    var st = (stages || [])[i] || {}, last = i === stages.length - 1;
+    var cls = st.done ? 'ok' : last ? '' : 'blue';
+    return '<span class="badge ' + cls + '">' + esc(lbl(stages, k)) + '</span>';
+  }
+  function drawAgr() {
+    var d = S.agr, f = S.agrFilter, rows = agrShown();
+    var counts = {}; d.items.forEach(function (x) { counts[x.Stage] = (counts[x.Stage] || 0) + 1; });
+    var soon = d.items.filter(agrSoon).length;
+    $('#agr-pipe').innerHTML = d.stages.map(function (s) {
+      return '<button type="button" class="pipe-step' + (f.stage === s.k ? ' active' : '') + (s.done ? ' done' : '') + '" data-act="agr-pick-stage" data-k="' + esc(s.k) + '">' +
+        '<span class="pipe-n">' + (counts[s.k] || 0) + '</span><span class="pipe-l">' + esc(lbl(d.stages, s.k)) + '</span></button>';
+    }).join('') + (soon ? '<button type="button" class="pipe-step warn' + (f.soon ? ' active' : '') + '" data-act="agr-pick-soon"><span class="pipe-n">' + soon + '</span><span class="pipe-l">' + esc(t('agr.soon')) + '</span></button>' : '');
+    $('#agr-count').textContent = t('agr.count', { n: rows.length, m: d.items.length });
+    if (!d.items.length) { $('#agr-table').innerHTML = '<div class="card empty">' + esc(t('agr.none')) + '</div>'; return; }
+    $('#agr-table').innerHTML = '<div class="card"><div class="table-wrap"><table class="tbl"><thead><tr>' +
+      ['agr.col.party', 'agr.col.title', 'agr.col.partner', 'agr.col.stage', 'agr.col.owner', 'agr.col.signed', 'agr.col.expire', 'agr.col.updated', 'agr.col.actions']
+        .map(function (k) { return '<th>' + esc(t(k)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      (rows.length ? rows.map(function (x) {
+        return '<tr><td><strong>' + esc(x.StartupName || x.CompanyText) + '</strong>' + (x.StartupID ? '' : '<div class="small muted">' + esc(t('agr.external')) + '</div>') + '</td>' +
+          '<td class="cell-wide" title="' + esc(x.Title) + '">' + esc(x.Title) + (x.DocUrl ? ' <a href="' + esc(x.DocUrl) + '" target="_blank" rel="noopener noreferrer" class="small">' + esc(t('agr.doc')) + '</a>' : '') + '</td>' +
+          '<td>' + esc(x.Partner) + '</td><td>' + stageBadge(d.stages, x.Stage) + '</td><td>' + esc(picName(d.pics, x.OwnerAccountID)) + '</td>' +
+          '<td>' + esc(d10(x.SignedDate)) + '</td><td>' + expBadge(x.ExpireDate) + '</td><td class="small muted">' + esc(shortTime(x.UpdatedAt)) + '</td>' +
+          '<td><div class="actions"><button class="btn btn-secondary btn-sm" data-act="agr-edit" data-id="' + esc(x.AgreementID) + '">' + esc(t('common.edit')) + '</button>' +
+          '<button class="btn btn-danger btn-sm" data-act="agr-del" data-id="' + esc(x.AgreementID) + '">' + esc(t('common.delete')) + '</button></div></td></tr>';
+      }).join('') : '<tr><td colspan="9" class="empty">' + esc(t('agr.no_match')) + '</td></tr>') + '</tbody></table></div></div>';
+  }
+  function openAgrModal(x) {
+    var d = S.agr, isNew = !x; x = x || { Stage: (d.stages[0] || {}).k, OwnerAccountID: S.me.AccountID, StartDate: todayStr() };
+    var ext = !x.StartupID && !isNew;
+    var hist = (x.History || []).slice().reverse().map(function (h) {
+      return '<li><span class="small muted">' + esc(shortTime(h.at)) + '　' + esc(picName(d.pics, h.by)) + '</span><br>' +
+        (h.from ? esc(lbl(d.stages, h.from)) + ' → ' : '') + '<strong>' + esc(lbl(d.stages, h.to)) + '</strong>' + (h.note ? '　' + esc(h.note) : '') + '</li>';
+    }).join('');
+    var body = '<form id="agr-form" data-form="agr" autocomplete="off"><input type="hidden" name="AgreementID" value="' + esc(x.AgreementID || '') + '"><div class="grid-2">' +
+      '<div class="field"><label>' + esc(t('agr.col.party')) + '<span class="req">*</span></label><select name="StartupID" id="agr-sid">' +
+        optList(d.startups, ext ? '' : x.StartupID, t('agr.pick_party')) + '<option value="__ext"' + (ext ? ' selected' : '') + '>' + esc(t('agr.party_other')) + '</option></select></div>' +
+      '<div class="field" id="agr-ext"' + (ext ? '' : ' hidden') + '><label>' + esc(t('agr.party_name')) + '<span class="req">*</span></label><input type="text" name="CompanyText" maxlength="200" value="' + esc(x.CompanyText || '') + '"></div>' +
+      '<div class="field wide"><label>' + esc(t('agr.col.title')) + '<span class="req">*</span></label><input type="text" name="Title" maxlength="200" value="' + esc(x.Title || '') + '" placeholder="' + esc(t('agr.title_ph')) + '"></div>' +
+      '<div class="field"><label>' + esc(t('agr.col.partner')) + '</label><input type="text" name="Partner" maxlength="200" value="' + esc(x.Partner || '') + '" placeholder="' + esc(t('agr.partner_ph')) + '"></div>' +
+      '<div class="field"><label>' + esc(t('agr.col.owner')) + '</label><select name="OwnerAccountID">' + optList(d.pics, x.OwnerAccountID, t('agr.no_owner')) + '</select></div>' +
+      '<div class="field"><label>' + esc(t('agr.col.stage')) + '</label><select name="Stage">' + optList(d.stages, x.Stage) + '</select></div>' +
+      '<div class="field"><label>' + esc(t('agr.stage_note')) + '</label><input type="text" name="StageNote" maxlength="300" placeholder="' + esc(t('agr.stage_note_ph')) + '"></div>' +
+      '<div class="field"><label>' + esc(t('agr.col.start')) + '</label><input type="date" name="StartDate" value="' + esc(d10(x.StartDate)) + '"></div>' +
+      '<div class="field"><label>' + esc(t('agr.col.signed')) + '</label><input type="date" name="SignedDate" value="' + esc(d10(x.SignedDate)) + '"></div>' +
+      '<div class="field"><label>' + esc(t('agr.col.expire')) + '</label><input type="date" name="ExpireDate" value="' + esc(d10(x.ExpireDate)) + '"></div>' +
+      '<div class="field"><label>' + esc(t('agr.doc_url')) + '</label><input type="url" name="DocUrl" maxlength="500" value="' + esc(x.DocUrl || '') + '" placeholder="https://"></div>' +
+      '<div class="field wide"><label>' + esc(t('agr.note')) + '</label><textarea name="Note" rows="3" maxlength="3000">' + esc(x.Note || '') + '</textarea></div>' +
+      '</div>' + (hist ? '<div class="field"><label>' + esc(t('agr.history')) + '</label><ul class="hist">' + hist + '</ul></div>' : '') +
+      '<div class="form-msg err" id="agr-msg"></div></form>';
+    openModal(isNew ? t('agr.add') : t('agr.edit'), body,
+      '<button class="btn btn-secondary" data-act="modal-close">' + esc(t('common.cancel')) + '</button><button class="btn" data-act="agr-save">' + esc(t('common.save')) + '</button>', 'lg');
+    $('#agr-sid').addEventListener('change', function (e) { $('#agr-ext').hidden = e.target.value !== '__ext'; });
+  }
+  function saveAgr(btn) {
+    var form = $('#agr-form'), p = formData(form), msg = $('#agr-msg');
+    if (p.StartupID === '__ext') p.StartupID = ''; else p.CompanyText = '';
+    msg.textContent = '';
+    if (!p.StartupID && !String(p.CompanyText || '').trim()) { msg.textContent = t('agr.need_party'); return; }
+    if (!String(p.Title || '').trim()) { msg.textContent = t('agr.need_title'); return; }
+    if (!validUrl(String(p.DocUrl || '').trim())) { msg.textContent = t('agr.bad_url'); return; }
+    setBusy(btn, true);
+    api('agr.save', p).then(function () { closeModal(); toast(t('agr.saved'), 'ok'); renderView(); })
+      .catch(function (e) { setBusy(btn, false); msg.textContent = errMsg(e); });
+  }
+
+  /* 階段與分類設定（合作協議與需求紀錄共用） */
+  function openListEditor(kind) {
+    var list = kind === 'agr' ? S.agr.stages : S.req.cats;
+    S.lsEdit = { kind: kind, rows: list.map(function (x) { return { k: x.k, zh: x.zh, en: x.en, done: !!x.done }; }) };
+    drawListEditor();
+  }
+  function readListEditor() {
+    var rows = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#ls-rows tr[data-i]'), function (tr) {
+      var i = +tr.dataset.i, r = S.lsEdit.rows[i] || {};
+      rows.push({ k: r.k || '', zh: tr.querySelector('[name=zh]').value, en: tr.querySelector('[name=en]').value, done: !!(tr.querySelector('[name=done]') || {}).checked });
+    });
+    S.lsEdit.rows = rows;
+  }
+  function drawListEditor() {
+    var e = S.lsEdit, agr = e.kind === 'agr';
+    var body = '<p class="hint" style="margin-top:0">' + esc(t(agr ? 'agr.stages_hint' : 'req.cats_hint')) + '</p>' +
+      '<div class="table-wrap"><table class="tbl"><thead><tr><th>#</th><th>' + esc(t('pm.terms.col.zh')) + '</th><th>' + esc(t('pm.terms.col.en')) + '</th>' +
+      (agr ? '<th>' + esc(t('agr.stage_done')) + '</th>' : '') + '<th></th></tr></thead><tbody id="ls-rows">' +
+      e.rows.map(function (r, i) {
+        return '<tr data-i="' + i + '"><td>' + (i + 1) + '</td><td><input type="text" name="zh" maxlength="30" value="' + esc(r.zh) + '"></td>' +
+          '<td><input type="text" name="en" maxlength="40" value="' + esc(r.en) + '"></td>' +
+          (agr ? '<td><input type="checkbox" name="done"' + (r.done ? ' checked' : '') + '></td>' : '') +
+          '<td><div class="actions"><button type="button" class="btn btn-ghost btn-sm" data-act="ls-up" data-i="' + i + '"' + (i ? '' : ' disabled') + '>↑</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-act="ls-del" data-i="' + i + '">' + esc(t('common.delete')) + '</button></div></td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<button type="button" class="btn btn-secondary btn-sm" data-act="ls-add">+ ' + esc(t(agr ? 'agr.stage_add' : 'req.cat_add')) + '</button>' +
+      '<div class="form-msg err" id="ls-msg"></div>';
+    openModal(t(agr ? 'agr.stages' : 'req.cats'), body,
+      '<button class="btn btn-secondary" data-act="modal-close">' + esc(t('common.cancel')) + '</button><button class="btn" data-act="ls-save">' + esc(t('common.save')) + '</button>');
+  }
+  function saveListEditor(btn) {
+    readListEditor();
+    var e = S.lsEdit, rows = e.rows.filter(function (r) { return String(r.zh).trim() || String(r.en).trim(); });
+    if (!rows.length) { $('#ls-msg').textContent = t('ls.need_one'); return; }
+    setBusy(btn, true);
+    var p = e.kind === 'agr' ? api('agr.stagesSave', { stages: rows }) : api('req.catsSave', { cats: rows });
+    p.then(function () { closeModal(); toast(t('agr.saved'), 'ok'); renderView(); })
+      .catch(function (er) { setBusy(btn, false); $('#ls-msg').textContent = errMsg(er); });
+  }
+
+  /* ----- 需求紀錄 ----- */
+  var REQ_BADGE = { OPEN: 'warn', IN_PROGRESS: 'blue', DONE: 'ok', CLOSED: '' };
+  S.reqFilter = { q: '', status: '', cat: '', owner: '', mine: false };
+  function reqBadge(s) { return '<span class="badge ' + (REQ_BADGE[s] || '') + '">' + esc(t('req.st.' + s)) + '</span>'; }
+  function viewRequests(main) {
+    var pic = S.me.Role === 'PIC';
+    main.innerHTML = '<div class="page-head"><h1>' + esc(t('nav.requests')) + '</h1><div class="actions">' +
+      (pic ? '<button class="btn btn-secondary btn-sm" data-act="req-cats">' + esc(t('req.cats')) + '</button>' +
+        '<button class="btn btn-secondary btn-sm" data-act="req-export">' + esc(t('agr.export')) + '</button>' : '') +
+      '<button class="btn" data-act="req-new">+ ' + esc(t(pic ? 'req.add' : 'req.add_user')) + '</button></div></div>' +
+      '<p class="hint" style="margin-top:0">' + esc(t(pic ? 'req.desc' : 'req.desc_user')) + '</p>' +
+      (pic ? '<div id="req-pipe" class="pipe"></div><div class="toolbar" id="req-toolbar"></div>' : '') +
+      '<div id="req-table"><div class="empty"><div class="spinner" style="margin:0 auto"></div></div></div>';
+    swr('req.list', {}, function (d) { S.req = d; if (pic) drawReqToolbar(); drawReq(); },
+      function (e) { $('#req-table').innerHTML = '<div class="card empty">' + esc(errMsg(e)) + '</div>'; });
+  }
+  function drawReqToolbar() {
+    var d = S.req, f = S.reqFilter;
+    $('#req-toolbar').innerHTML = '<input type="search" id="req-q" placeholder="' + esc(t('req.search')) + '" value="' + esc(f.q) + '">' +
+      '<select id="req-cat">' + optList(d.cats, f.cat, t('req.all_cats')) + '</select>' +
+      '<select id="req-owner">' + optList(d.pics, f.owner, t('agr.all_owners')) + '</select>' +
+      '<label class="check"><input type="checkbox" id="req-mine"' + (f.mine ? ' checked' : '') + '>' + esc(t('agr.mine')) + '</label>' +
+      '<span class="muted small" id="req-count"></span>';
+    $('#req-q').addEventListener('input', function (e) { f.q = e.target.value; drawReq(); });
+    $('#req-cat').addEventListener('change', function (e) { f.cat = e.target.value; drawReq(); });
+    $('#req-owner').addEventListener('change', function (e) { f.owner = e.target.value; drawReq(); });
+    $('#req-mine').addEventListener('change', function (e) { f.mine = e.target.checked; drawReq(); });
+  }
+  function reqShown() {
+    var d = S.req, f = S.reqFilter, q = f.q.trim().toLowerCase();
+    if (S.me.Role !== 'PIC') return d.items;
+    return d.items.filter(function (x) {
+      if (f.status && x.Status !== f.status) return false;
+      if (f.cat && x.Category !== f.cat) return false;
+      if (f.owner && x.OwnerAccountID !== f.owner) return false;
+      if (f.mine && x.OwnerAccountID !== S.me.AccountID) return false;
+      if (q && [x.RequestID, x.StartupName, x.Title, x.Detail, x.Reply].join(' ').toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+  function drawReq() {
+    var d = S.req, pic = S.me.Role === 'PIC', rows = reqShown(), f = S.reqFilter;
+    if (pic) {
+      var counts = {}; d.items.forEach(function (x) { counts[x.Status] = (counts[x.Status] || 0) + 1; });
+      $('#req-pipe').innerHTML = d.statuses.map(function (s) {
+        return '<button type="button" class="pipe-step' + (f.status === s ? ' active' : '') + (s === 'DONE' || s === 'CLOSED' ? ' done' : '') + '" data-act="req-pick-status" data-k="' + s + '">' +
+          '<span class="pipe-n">' + (counts[s] || 0) + '</span><span class="pipe-l">' + esc(t('req.st.' + s)) + '</span></button>';
+      }).join('');
+      $('#req-count').textContent = t('agr.count', { n: rows.length, m: d.items.length });
+    }
+    if (!d.items.length) { $('#req-table').innerHTML = '<div class="card empty">' + esc(t(pic ? 'req.none' : 'req.none_user')) + '</div>'; return; }
+    var cols = pic ? ['req.col.id', 'req.col.party', 'req.col.cat', 'req.col.title', 'req.col.status', 'agr.col.owner', 'req.col.created', 'agr.col.updated', 'agr.col.actions'] :
+      ['req.col.title', 'req.col.cat', 'req.col.status', 'req.col.reply', 'agr.col.updated', 'agr.col.actions'];
+    $('#req-table').innerHTML = '<div class="card"><div class="table-wrap"><table class="tbl"><thead><tr>' +
+      cols.map(function (k) { return '<th>' + esc(t(k)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      (rows.length ? rows.map(function (x) {
+        var open = '<button class="btn btn-secondary btn-sm" data-act="req-open" data-id="' + esc(x.RequestID) + '">' + esc(t(pic ? 'req.handle' : 'req.view')) + '</button>';
+        if (!pic) return '<tr><td class="cell-wide"><strong>' + esc(x.Title) + '</strong></td><td>' + esc(lbl(d.cats, x.Category)) + '</td><td>' + reqBadge(x.Status) + '</td>' +
+          '<td class="cell-wide" title="' + esc(x.Reply) + '">' + esc(x.Reply) + '</td><td class="small muted">' + esc(shortTime(x.UpdatedAt)) + '</td><td>' + open + '</td></tr>';
+        return '<tr><td class="small">' + esc(x.RequestID) + '</td><td><strong>' + esc(x.StartupName) + '</strong></td><td>' + esc(lbl(d.cats, x.Category)) + '</td>' +
+          '<td class="cell-wide" title="' + esc(x.Detail) + '">' + esc(x.Title) + '</td><td>' + reqBadge(x.Status) + '</td><td>' + esc(x.OwnerName) + '</td>' +
+          '<td class="small muted">' + esc(shortTime(x.CreatedAt)) + '</td><td class="small muted">' + esc(shortTime(x.UpdatedAt)) + '</td>' +
+          '<td><div class="actions">' + open + '<button class="btn btn-danger btn-sm" data-act="req-del" data-id="' + esc(x.RequestID) + '">' + esc(t('common.delete')) + '</button></div></td></tr>';
+      }).join('') : '<tr><td colspan="' + cols.length + '" class="empty">' + esc(t('agr.no_match')) + '</td></tr>') + '</tbody></table></div></div>';
+  }
+  function openReqModal(x) {
+    var d = S.req, pic = S.me.Role === 'PIC', isNew = !x; x = x || { Status: 'OPEN' };
+    var editable = pic || isNew || x.Status === 'OPEN';
+    var log = (x.Log || []).map(function (l) {
+      return '<li class="' + (l.side === 'S' ? 'from-user' : '') + '"><span class="small muted">' + esc(shortTime(l.at)) + '　' + esc(l.byName) + '</span><br>' + esc(l.text) + '</li>';
+    }).join('');
+    var body = '<form id="req-form" data-form="req" autocomplete="off"><input type="hidden" name="RequestID" value="' + esc(x.RequestID || '') + '"><div class="grid-2">' +
+      (pic && isNew ? '<div class="field"><label>' + esc(t('req.col.party')) + '<span class="req">*</span></label><select name="StartupID">' + optList(d.startups, '', t('agr.pick_party')) + '</select></div>' :
+        pic ? '<div class="field"><label>' + esc(t('req.col.party')) + '</label><div class="ro">' + esc(x.StartupName) + '</div></div>' : '') +
+      '<div class="field"><label>' + esc(t('req.col.cat')) + '</label>' + (editable ? '<select name="Category">' + optList(d.cats, x.Category, t('req.no_cat')) + '</select>' : '<div class="ro">' + esc(lbl(d.cats, x.Category)) + '</div>') + '</div>' +
+      (editable ? '<div class="field wide"><label>' + esc(t('req.col.title')) + '<span class="req">*</span></label><input type="text" name="Title" maxlength="200" value="' + esc(x.Title || '') + '" placeholder="' + esc(t('req.title_ph')) + '"></div>' +
+        '<div class="field wide"><label>' + esc(t('req.detail')) + '</label><textarea name="Detail" rows="4" maxlength="5000" placeholder="' + esc(t('req.detail_ph')) + '">' + esc(x.Detail || '') + '</textarea></div>' :
+        '<div class="field wide"><label>' + esc(t('req.col.title')) + '</label><div class="ro"><strong>' + esc(x.Title) + '</strong></div></div>' +
+        '<div class="field wide"><label>' + esc(t('req.detail')) + '</label><div class="ro pre">' + esc(x.Detail) + '</div></div>') +
+      (pic ? '<div class="field"><label>' + esc(t('req.col.status')) + '</label><select name="Status">' + d.statuses.map(function (s) {
+          return '<option value="' + s + '"' + (x.Status === s ? ' selected' : '') + '>' + esc(t('req.st.' + s)) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label>' + esc(t('agr.col.owner')) + '</label><select name="OwnerAccountID">' + optList(d.pics, x.OwnerAccountID || (isNew ? S.me.AccountID : ''), t('agr.no_owner')) + '</select></div>' +
+        '<div class="field wide"><label>' + esc(t('req.reply')) + '</label><textarea name="Reply" rows="3" maxlength="5000" placeholder="' + esc(t('req.reply_ph')) + '">' + esc(x.Reply || '') + '</textarea></div>' :
+        (isNew ? '' : '<div class="field"><label>' + esc(t('req.col.status')) + '</label><div class="ro">' + reqBadge(x.Status) + '</div></div>' +
+          '<div class="field wide"><label>' + esc(t('req.col.reply')) + '</label><div class="ro pre">' + esc(x.Reply || t('req.no_reply')) + '</div></div>')) +
+      '</div>' + (log ? '<div class="field"><label>' + esc(t('req.log')) + '</label><ul class="hist">' + log + '</ul></div>' : '') +
+      (isNew ? '' : '<div class="field"><label>' + esc(t('req.comment')) + '</label><textarea name="Comment" rows="2" maxlength="2000" placeholder="' + esc(t('req.comment_ph')) + '"></textarea></div>') +
+      '<div class="form-msg err" id="req-msg"></div></form>';
+    openModal(isNew ? t(pic ? 'req.add' : 'req.add_user') : x.RequestID + '　' + x.Title, body,
+      '<button class="btn btn-secondary" data-act="modal-close">' + esc(t('common.cancel')) + '</button><button class="btn" data-act="req-save">' + esc(t(isNew && !pic ? 'req.submit' : 'common.save')) + '</button>', 'lg');
+  }
+  function saveReq(btn) {
+    var form = $('#req-form'), p = formData(form), msg = $('#req-msg'), pic = S.me.Role === 'PIC';
+    msg.textContent = '';
+    if (pic && !p.RequestID && !p.StartupID) { msg.textContent = t('req.need_party'); return; }
+    if (p.Title !== undefined && !String(p.Title).trim()) { msg.textContent = t('agr.need_title'); return; }
+    if (p.Title === undefined && p.RequestID && !String(p.Comment || '').trim()) { closeModal(); return; }
+    setBusy(btn, true);
+    api('req.save', p).then(function () { closeModal(); toast(t(!p.RequestID && !pic ? 'req.sent' : 'agr.saved'), 'ok'); renderView(); })
+      .catch(function (e) { setBusy(btn, false); msg.textContent = errMsg(e); });
+  }
+
   function openModal(title, body, foot, size) {
     $('#modal-root').innerHTML =
       '<div class="modal-backdrop" data-act="modal-bg"><div class="modal ' + (size || '') + '" role="dialog" aria-modal="true">' +
@@ -4968,6 +5266,47 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     'reg-settings': function () { openRegSettings(); },
     'regset-save': function (el) { saveRegSettings(el); },
     'bulk-mail': function () { openBulkMail(); },
+    'agr-new': function () { openAgrModal(null); },
+    'agr-edit': function (el) { var x = S.agr.items.filter(function (i) { return i.AgreementID === el.dataset.id; })[0]; if (x) openAgrModal(x); },
+    'agr-save': function (el) { saveAgr(el); },
+    'agr-del': function (el) {
+      var x = S.agr.items.filter(function (i) { return i.AgreementID === el.dataset.id; })[0]; if (!x) return;
+      confirmModal(t('common.delete'), t('agr.del_confirm', { name: x.Title }), t('common.delete'), true, function (b) {
+        setBusy(b, true);
+        api('agr.delete', { AgreementID: x.AgreementID }).then(function () { closeModal(); toast(t('agr.deleted'), 'ok'); renderView(); })
+          .catch(function (e) { setBusy(b, false); toast(errMsg(e), 'err'); });
+      });
+    },
+    'agr-stages': function () { openListEditor('agr'); },
+    'agr-export': function () {
+      var d = S.agr, rows = agrShown();
+      csvDownload('agreements-' + todayStr() + '.csv', [['ID', t('agr.col.party'), t('agr.col.title'), t('agr.col.partner'), t('agr.col.stage'), t('agr.col.owner'), t('agr.col.start'), t('agr.col.signed'), t('agr.col.expire'), t('agr.doc_url'), t('agr.note'), t('agr.col.updated')]]
+        .concat(rows.map(function (x) { return [x.AgreementID, x.StartupName || x.CompanyText, x.Title, x.Partner, lbl(d.stages, x.Stage), picName(d.pics, x.OwnerAccountID), d10(x.StartDate), d10(x.SignedDate), d10(x.ExpireDate), x.DocUrl, x.Note, x.UpdatedAt]; })));
+    },
+    'agr-pick-stage': function (el) { var f = S.agrFilter; f.stage = f.stage === el.dataset.k ? '' : el.dataset.k; drawAgrToolbar(); drawAgr(); },
+    'agr-pick-soon': function () { S.agrFilter.soon = !S.agrFilter.soon; drawAgrToolbar(); drawAgr(); },
+    'ls-add': function () { readListEditor(); S.lsEdit.rows.push({ k: '', zh: '', en: '', done: false }); drawListEditor(); },
+    'ls-del': function (el) { readListEditor(); S.lsEdit.rows.splice(+el.dataset.i, 1); drawListEditor(); },
+    'ls-up': function (el) { readListEditor(); var i = +el.dataset.i, r = S.lsEdit.rows; if (i > 0) { var tmp = r[i - 1]; r[i - 1] = r[i]; r[i] = tmp; } drawListEditor(); },
+    'ls-save': function (el) { saveListEditor(el); },
+    'req-new': function () { openReqModal(null); },
+    'req-open': function (el) { var x = S.req.items.filter(function (i) { return i.RequestID === el.dataset.id; })[0]; if (x) openReqModal(x); },
+    'req-save': function (el) { saveReq(el); },
+    'req-del': function (el) {
+      var x = S.req.items.filter(function (i) { return i.RequestID === el.dataset.id; })[0]; if (!x) return;
+      confirmModal(t('common.delete'), t('req.del_confirm', { name: x.RequestID + ' ' + x.Title }), t('common.delete'), true, function (b) {
+        setBusy(b, true);
+        api('req.delete', { RequestID: x.RequestID }).then(function () { closeModal(); toast(t('agr.deleted'), 'ok'); renderView(); })
+          .catch(function (e) { setBusy(b, false); toast(errMsg(e), 'err'); });
+      });
+    },
+    'req-cats': function () { openListEditor('req'); },
+    'req-export': function () {
+      var d = S.req, rows = reqShown();
+      csvDownload('requests-' + todayStr() + '.csv', [[t('req.col.id'), t('req.col.party'), t('req.col.cat'), t('req.col.title'), t('req.detail'), t('req.col.status'), t('agr.col.owner'), t('req.reply'), t('req.col.created'), t('agr.col.updated')]]
+        .concat(rows.map(function (x) { return [x.RequestID, x.StartupName, lbl(d.cats, x.Category), x.Title, x.Detail, t('req.st.' + x.Status), x.OwnerName, x.Reply, x.CreatedAt, x.UpdatedAt]; })));
+    },
+    'req-pick-status': function (el) { var f = S.reqFilter; f.status = f.status === el.dataset.k ? '' : el.dataset.k; drawReq(); },
     'bulk-send': function (el) { sendBulkMail(el); },
     'bulk-var': function (el) { var ta = $('#' + (S.bulkFocus || 'bulk-body')); if (ta) insertAtCursor(ta, '{{' + el.dataset.v + '}}'); },
     'ev-part-none': function () { Array.prototype.forEach.call(document.querySelectorAll('#ev-form input[name^="C_"]'), function (c) { c.checked = false; }); evAttRefresh(); },
