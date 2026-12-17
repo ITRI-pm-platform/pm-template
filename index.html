@@ -452,6 +452,73 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:#fafcff}
 .pm-txt-row textarea{width:100%;box-sizing:border-box;min-height:54px}.pm-def{font-size:12px;color:var(--muted);white-space:pre-wrap}
 .pm-badge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;background:#fff4dc;color:var(--warn)}
 .pm-setup{max-width:560px;margin:15vh auto;padding:28px;background:#fff;border:1px solid var(--line);border-radius:10px;line-height:1.7}
+
+/* ===== 科技風主題（統一圖示、網格底紋、光暈與漸層） ===== */
+:root{--radius:12px;--grid-line:rgba(10,26,68,.045);--tint:color-mix(in srgb,var(--accent) 8%,transparent)}
+body{background-color:var(--bg);background-image:radial-gradient(1100px 480px at 100% -8%,var(--tint),transparent 62%),
+  linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:auto,28px 28px,28px 28px;background-attachment:fixed}
+.ico{width:18px;height:18px;display:block;flex:none}
+/* 頂部列 */
+.topbar{box-shadow:0 6px 24px rgba(4,10,32,.22)}
+.topbar::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--cyan) 25%,var(--accent) 55%,var(--gold) 85%,transparent);opacity:.75}
+.logo{border-color:color-mix(in srgb,var(--cyan) 55%,transparent);box-shadow:0 0 0 3px rgba(63,208,255,.08),0 0 18px rgba(63,208,255,.22)}
+.notif-btn .ico{width:17px;height:17px}
+.dt-btn .ico{width:18px;height:18px}
+/* 左側選單 */
+.sidenav{background:linear-gradient(180deg,var(--space) 0%,var(--navy) 100%);border-right:1px solid rgba(120,170,255,.14);
+  padding:18px 12px;position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow-y:auto}
+.nav-item{color:rgba(220,232,255,.76);padding:7px 10px;border-radius:10px;gap:12px;font-weight:500;margin-bottom:4px;transition:background .15s,color .15s}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-ico{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;opacity:1;flex:none;
+  background:rgba(255,255,255,.04);border:1px solid rgba(140,180,255,.18);transition:background .15s,border-color .15s,box-shadow .15s}
+.nav-ico .ico{width:17px;height:17px}
+.nav-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-item:hover .nav-ico{border-color:color-mix(in srgb,var(--cyan) 60%,transparent)}
+.nav-item.active{background:linear-gradient(90deg,rgba(63,208,255,.16),rgba(31,107,255,.05));color:#fff;font-weight:700;box-shadow:inset 3px 0 0 var(--cyan)}
+.nav-item.active .nav-ico{background:linear-gradient(135deg,var(--accent),var(--cyan));border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(63,208,255,.35)}
+/* 頁面標題 */
+.page-head h1,.page-head h2{display:flex;align-items:center;gap:10px}
+.page-head h1::before,.page-head h2::before{content:'';width:4px;height:1.05em;border-radius:2px;flex:none;background:linear-gradient(180deg,var(--cyan),var(--accent))}
+/* 卡片 */
+.card{border-color:rgba(15,35,80,.08);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px rgba(16,24,40,.06);position:relative}
+.card:not(.space-bg)::before{content:'';position:absolute;left:18px;right:18px;top:-1px;height:2px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,var(--accent),var(--cyan));opacity:.55}
+.mod{border-color:rgba(15,35,80,.08);border-radius:10px;background:linear-gradient(180deg,#fff,#f7f9fd);transition:border-color .15s,box-shadow .15s}
+.mod:hover{border-color:color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 6px 18px rgba(31,107,255,.1)}
+/* 按鈕與輸入 */
+.btn:not(.btn-secondary):not(.btn-danger):not(.btn-ghost):not(.link-btn){background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 62%,var(--cyan)));
+  box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 28%,transparent)}
+.btn:not(.btn-secondary):not(.btn-danger):not(.btn-ghost):not(.link-btn):hover{filter:brightness(1.06);box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 36%,transparent)}
+.btn-secondary{border-color:rgba(15,35,80,.12)}
+.btn-secondary:hover{border-color:color-mix(in srgb,var(--accent) 40%,transparent);color:var(--accent-2)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);text-shadow:0 0 12px color-mix(in srgb,var(--accent) 25%,transparent)}
+/* 表格 */
+.table-wrap{border-color:rgba(15,35,80,.08);border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05)}
+.tbl th{background:linear-gradient(180deg,#f8fafd,#eff3f9);letter-spacing:.5px;font-size:11.5px}
+.tbl tr:hover td{background:color-mix(in srgb,var(--accent) 4%,#fff)}
+.badge{border:1px solid rgba(15,35,80,.06)}
+/* 登入頁：網格與光暈 */
+.login-wrap.space-bg::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(120,180,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,180,255,.08) 1px,transparent 1px);
+  background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 35% 50%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 35% 50%,#000 25%,transparent 75%)}
+.login-wrap.space-bg::after{content:'';position:absolute;width:56vmin;height:56vmin;right:12%;top:12%;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,color-mix(in srgb,var(--cyan) 38%,transparent),transparent 70%);filter:blur(36px);opacity:.45;animation:pmFloat 14s ease-in-out infinite alternate}
+.login-wrap.space-bg>.login-intro,.login-wrap.space-bg>.login-panel{z-index:1}
+.login-wrap.has-hero::before,.login-wrap.has-hero::after{display:none}
+@keyframes pmFloat{from{transform:translate(0,0)}to{transform:translate(-8vmin,10vmin)}}
+.hero-title{background:linear-gradient(90deg,#fff 0%,#dcecff 55%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:none;filter:drop-shadow(0 0 16px rgba(120,190,255,.35))}
+.glass{border-color:color-mix(in srgb,var(--cyan) 35%,transparent);box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 1px rgba(63,208,255,.06),inset 0 1px 0 rgba(255,255,255,.08)}
+@media (prefers-reduced-motion:reduce){.login-wrap.space-bg::after{animation:none}}
+@media (max-width:900px){
+  .sidenav{height:auto;top:60px;padding:8px;border-right:0;border-bottom:1px solid rgba(120,170,255,.14)}
+  .nav-item{margin:0 2px}
+  .nav-item.active{box-shadow:inset 0 -3px 0 var(--cyan)}
+  .nav-ico{width:28px;height:28px}
+}
 </style>
 
   </head>
@@ -861,22 +928,45 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:#fafcff}
       '</div></div>';
   }
 
+
+  /* ---------- 圖示（統一線條風格 SVG） ---------- */
+  var ICONS = {
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+    shield: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><circle cx="12" cy="10.5" r="2.3"/><path d="M8.3 16c.8-1.5 2.1-2.3 3.7-2.3s2.9.8 3.7 2.3"/>',
+    idcard: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4"/><path d="M14.5 10h4M14.5 13.5h3"/>',
+    clipcheck: '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="m8.8 13 2.2 2.2 4.4-4.4"/>',
+    folder: '<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2.5h6.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M8 14h8"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/>',
+    chat: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5z"/><path d="M8 8h8M8 11.5h5"/>',
+    nodes: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 6h7M18 8.5v7M7.8 7.8l8.4 8.4"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+    star: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+    file: '<path d="M6.5 3H14l5 5v11.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3z"/><path d="M14 3v5h5M8.5 12.5h7M8.5 16h5"/>',
+    upload: '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 14.5v3A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-3"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 14.8c2 .7 3.2 2.5 3.5 5.2"/>',
+    sliders: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+    bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2H4.5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'
+  };
+  function svgIco(name) {
+    return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+  }
+
   /* ---------- 外框 ---------- */
   var NAV = [
-    { id: 'home', ico: '&#8962;', roles: ['PIC', 'REVIEWER', 'STARTUP'] },
-    { id: 'accounts', ico: '&#9787;', roles: ['PIC'] },
-    { id: 'startups', ico: '&#9733;', roles: ['PIC'] },
-    { id: 'reviews', ico: '&#9998;', roles: ['PIC'] },
-    { id: 'submissions', ico: '&#9776;', roles: ['PIC'] },
-    { id: 'schedule', ico: '&#128197;', roles: ['PIC', 'STARTUP'] },
-    { id: 'meetings', ico: '&#128221;', roles: ['PIC', 'STARTUP'] },
-    { id: 'matching', ico: '&#9783;', roles: ['PIC'] },
-    { id: 'templates', ico: '&#9993;', roles: ['PIC'] },
-    { id: 'review', ico: '&#9998;', roles: ['REVIEWER'] },
-    { id: 'myapp', ico: '&#9733;', roles: ['STARTUP'] },
-    { id: 'submit', ico: '&#9776;', roles: ['STARTUP'] },
-    { id: 'team', ico: '&#9787;', roles: ['STARTUP'] },
-    { id: 'settings', ico: '&#9881;', roles: ['PIC', 'REVIEWER', 'STARTUP'] }
+    { id: 'home', ico: 'home', roles: ['PIC', 'REVIEWER', 'STARTUP'] },
+    { id: 'accounts', ico: 'shield', roles: ['PIC'] },
+    { id: 'startups', ico: 'idcard', roles: ['PIC'] },
+    { id: 'reviews', ico: 'clipcheck', roles: ['PIC'] },
+    { id: 'submissions', ico: 'folder', roles: ['PIC'] },
+    { id: 'schedule', ico: 'calendar', roles: ['PIC', 'STARTUP'] },
+    { id: 'meetings', ico: 'chat', roles: ['PIC', 'STARTUP'] },
+    { id: 'matching', ico: 'nodes', roles: ['PIC'] },
+    { id: 'templates', ico: 'mail', roles: ['PIC'] },
+    { id: 'review', ico: 'star', roles: ['REVIEWER'] },
+    { id: 'myapp', ico: 'file', roles: ['STARTUP'] },
+    { id: 'submit', ico: 'upload', roles: ['STARTUP'] },
+    { id: 'team', ico: 'users', roles: ['STARTUP'] },
+    { id: 'settings', ico: 'sliders', roles: ['PIC', 'REVIEWER', 'STARTUP'] }
   ];
 
   function topbarHtml() {
@@ -888,7 +978,7 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:#fafcff}
         '<div class="brand-title">' + esc(progName()) + '</div>' +
         '<div class="brand-sub">' + esc(t('app.subtitle')) + '</div></div></div>' +
       '<div class="top-actions">' +
-        '<div class="notif-wrap"><button class="btn btn-ghost btn-sm notif-btn" data-act="notif-toggle" aria-label="' + esc(t('notif.title')) + '" title="' + esc(t('notif.title')) + '">&#128276;<span class="notif-count" id="notif-count"' + (S.notif && S.notif.unread ? '' : ' hidden') + '>' + (S.notif && S.notif.unread > 99 ? '99+' : (S.notif ? S.notif.unread : '')) + '</span></button>' +
+        '<div class="notif-wrap"><button class="btn btn-ghost btn-sm notif-btn" data-act="notif-toggle" aria-label="' + esc(t('notif.title')) + '" title="' + esc(t('notif.title')) + '">' + svgIco('bell') + '<span class="notif-count" id="notif-count"' + (S.notif && S.notif.unread ? '' : ' hidden') + '>' + (S.notif && S.notif.unread > 99 ? '99+' : (S.notif ? S.notif.unread : '')) + '</span></button>' +
           '<div class="notif-panel" id="notif-panel" hidden></div></div>' +
         '<div class="user-chip"><span>' + esc(displayName(me)) + '</span><span class="r">' + esc(roleTxt) + '</span></div>' +
         '<button class="btn btn-ghost btn-sm" data-act="lang">' + esc(t('lang.switch')) + '</button>' +
@@ -903,7 +993,7 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:#fafcff}
     if (!items.some(function (n) { return n.id === S.view; })) S.view = 'home';
     var nav = items.map(function (n) {
       return '<button class="nav-item' + (S.view === n.id ? ' active' : '') + '" data-act="nav" data-view="' + n.id + '">' +
-        '<span class="nav-ico">' + n.ico + '</span>' + esc(t('nav.' + n.id)) + '</button>';
+        '<span class="nav-ico">' + svgIco(n.ico) + '</span><span class="nav-txt">' + esc(t('nav.' + n.id)) + '</span></button>';
     }).join('');
     $('#app').innerHTML = topbarHtml() +
       '<div class="layout"><nav class="sidenav">' + nav + '</nav><main id="main"></main>' + pmFooterHtml() + '</div>';
@@ -1946,7 +2036,7 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:#fafcff}
     var cls = type === 'datetime' ? 'in-datetime' : 'in-date';
     var ph = type === 'datetime' ? 'YYYY-MM-DD HH:MM' : 'YYYY-MM-DD';
     return '<div class="dt-wrap"><input type="text" class="' + cls + '" name="' + name + '" value="' + esc(val) + '" placeholder="' + ph + '" autocomplete="off">' +
-      '<button type="button" class="icon-btn dt-btn" data-act="dt-pick" aria-label="calendar" title="' + esc(t('common.calendar')) + '">&#128197;</button>' +
+      '<button type="button" class="icon-btn dt-btn" data-act="dt-pick" aria-label="calendar" title="' + esc(t('common.calendar')) + '">' + svgIco('calendar') + '</button>' +
       '<input type="date" class="dt-native" tabindex="-1" aria-hidden="true"></div>';
   }
 
