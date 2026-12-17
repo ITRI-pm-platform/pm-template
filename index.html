@@ -715,7 +715,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 
 
   /* ================= 通用範本：計畫資訊、外觀與模組 ================= */
-  var PM_FALLBACK = {"app.subtitle": {"zh": "報名、審查與行程管理", "en": "Applications, reviews and schedules"}, "set.tab.program": {"zh": "計畫資訊與外觀", "en": "Program and branding"}, "set.tab.terms": {"zh": "名詞對照", "en": "Terminology"}, "set.tab.texts": {"zh": "介面文字", "en": "Interface text"}, "set.tab.modules": {"zh": "選單與模組", "en": "Menu and modules"}, "pm.prog.title": {"zh": "計畫資訊", "en": "Program information"}, "pm.prog.desc": {"zh": "以下資訊會顯示於網站標題、登入頁及系統寄出的信件。", "en": "Shown in the site title, the sign-in page and emails sent by the system."}, "pm.f.PROGRAM_NAME_ZH": {"zh": "計畫名稱（中文）", "en": "Program name (Chinese)"}, "pm.f.PROGRAM_NAME_EN": {"zh": "計畫名稱（英文）", "en": "Program name (English)"}, "pm.f.PROGRAM_SHORT": {"zh": "簡稱", "en": "Short name"}, "pm.h.PROGRAM_SHORT": {"zh": "用於信件主旨標籤、標誌與行事曆檔名，例如 PMP。", "en": "Used as the email subject tag, the logo and calendar file names, e.g. PMP."}, "pm.f.PROGRAM_ORG": {"zh": "主辦單位", "en": "Organizer"}, "pm.h.PROGRAM_ORG": {"zh": "顯示於登入頁，並作為新增承辦人員時的預設單位。", "en": "Shown on the sign-in page and used as the default unit for new coordinators."}, "pm.f.PROGRAM_SIGN_ZH": {"zh": "信件署名（中文）", "en": "Email signature (Chinese)"}, "pm.f.PROGRAM_SIGN_EN": {"zh": "信件署名（英文）", "en": "Email signature (English)"}, "pm.h.PROGRAM_SIGN": {"zh": "未填寫時使用「計畫名稱＋計畫辦公室」。", "en": "Leave blank to use the program name followed by Program Office."}, "pm.f.PIC_PWD_PREFIX": {"zh": "承辦人員預設密碼前綴", "en": "Coordinator default password prefix"}, "pm.h.PIC_PWD_PREFIX": {"zh": "2 至 12 個英數字，預設為 pm。新增或重設承辦人員帳號時，預設密碼為前綴加上帳號。", "en": "2 to 12 letters or digits, pm by default. New or reset coordinator accounts get the prefix followed by the username."}, "pm.f.CONTACT_EMAIL": {"zh": "聯絡信箱", "en": "Contact email"}, "pm.brand.title": {"zh": "外觀與品牌", "en": "Look and branding"}, "pm.f.BRAND_PRIMARY": {"zh": "主色", "en": "Primary color"}, "pm.h.BRAND_PRIMARY": {"zh": "用於頁首、按鈕及登入頁背景。", "en": "Used for the header, buttons and the sign-in background."}, "pm.f.BRAND_ACCENT": {"zh": "強調色", "en": "Accent color"}, "pm.h.BRAND_ACCENT": {"zh": "用於標誌點綴、選單標示及副標題。", "en": "Used for logo highlights, the active menu marker and subtitles."}, "pm.f.BRAND_FONT": {"zh": "字型", "en": "Font"}, "pm.f.BRAND_LOGO_TEXT": {"zh": "標誌文字", "en": "Logo text"}, "pm.h.BRAND_LOGO_TEXT": {"zh": "未填寫時使用簡稱；建議 2 至 6 個字元。", "en": "Leave blank to use the short name; 2 to 6 characters work best."}, "pm.f.BRAND_FOOTER_ZH": {"zh": "頁尾文字（中文）", "en": "Footer text (Chinese)"}, "pm.f.BRAND_FOOTER_EN": {"zh": "頁尾文字（英文）", "en": "Footer text (English)"}, "pm.font.default": {"zh": "微軟正黑體（預設）", "en": "Microsoft JhengHei (default)"}, "pm.font.noto": {"zh": "思源黑體", "en": "Noto Sans TC"}, "pm.font.serif": {"zh": "明體", "en": "Serif"}, "pm.font.system": {"zh": "系統預設字型", "en": "System font"}, "pm.color_default": {"zh": "使用預設色", "en": "Use default color"}, "pm.preview": {"zh": "預覽", "en": "Preview"}, "pm.saved": {"zh": "已儲存，網站已套用新設定。", "en": "Saved. The site now uses the new settings."}, "pm.reset": {"zh": "恢復預設", "en": "Restore default"}, "pm.edit": {"zh": "修改", "en": "Edit"}, "pm.terms.desc": {"zh": "介面文字與信件中的角色及對象名稱會依此處設定顯示，例如將「用戶」改為「學員」或「廠商」。未填寫的欄位使用預設值。", "en": "Role and audience names in the interface and emails follow these settings, for example Users can become Trainees or Vendors. Blank fields use the default."}, "pm.terms.col.item": {"zh": "項目", "en": "Item"}, "pm.terms.col.zh": {"zh": "中文", "en": "Chinese"}, "pm.terms.col.en": {"zh": "英文（單數）", "en": "English (singular)"}, "pm.terms.col.pl": {"zh": "英文（複數）", "en": "English (plural)"}, "pm.term.user": {"zh": "參與對象", "en": "Participants"}, "pm.term.pic": {"zh": "承辦窗口", "en": "Coordinators"}, "pm.term.reviewer": {"zh": "審查人員", "en": "Reviewers"}, "pm.term.member": {"zh": "團隊成員", "en": "Team members"}, "pm.term.partner": {"zh": "媒合對照對象", "en": "Matching partners"}, "pm.term.org": {"zh": "單位", "en": "Organizations"}, "pm.term.localtime": {"zh": "時區說明", "en": "Time zone label"}, "pm.texts.desc": {"zh": "可逐條修改網站上的文字。文字中的 {{T.user}} 等標記會依名詞對照替換，修改時請保留。", "en": "Edit any text on the site. Markers such as {{T.user}} are replaced by the terminology settings, so keep them when editing."}, "pm.texts.search": {"zh": "搜尋代碼或文字", "en": "Search by key or text"}, "pm.texts.changed_only": {"zh": "只顯示已修改的項目", "en": "Show changed items only"}, "pm.texts.count": {"zh": "符合 {{n}} 筆，顯示前 {{m}} 筆", "en": "{{n}} matches, showing the first {{m}}"}, "pm.texts.default": {"zh": "預設", "en": "Default"}, "pm.texts.changed": {"zh": "已修改", "en": "Changed"}, "pm.mod.desc": {"zh": "關閉的模組會從所有角色的選單移除。選單名稱可在此改寫，留白則使用預設名稱。", "en": "Disabled modules are removed from every role's menu. You can rename menu items here; leave blank to use the default name."}, "pm.mod.col.module": {"zh": "模組", "en": "Module"}, "pm.mod.col.roles": {"zh": "使用角色", "en": "Used by"}, "pm.mod.col.on": {"zh": "啟用", "en": "On"}, "pm.mod.col.name_zh": {"zh": "選單名稱（中文）", "en": "Menu name (Chinese)"}, "pm.mod.col.name_en": {"zh": "選單名稱（英文）", "en": "Menu name (English)"}, "pm.mod.fixed": {"zh": "首頁與設定固定顯示。", "en": "Home and Settings are always shown."}};
+  var PM_FALLBACK = {"app.subtitle": {"zh": "報名、審查與行程管理", "en": "Applications, reviews and schedules"}, "set.tab.program": {"zh": "計畫資訊與外觀", "en": "Program and branding"}, "set.tab.terms": {"zh": "名詞對照", "en": "Terminology"}, "set.tab.texts": {"zh": "介面文字", "en": "Interface text"}, "set.tab.modules": {"zh": "選單與模組", "en": "Menu and modules"}, "pm.prog.title": {"zh": "計畫資訊", "en": "Program information"}, "pm.prog.desc": {"zh": "以下資訊會顯示於網站標題、登入頁及系統寄出的信件。", "en": "Shown in the site title, the sign-in page and emails sent by the system."}, "pm.f.PROGRAM_NAME_ZH": {"zh": "計畫名稱（中文）", "en": "Program name (Chinese)"}, "pm.f.PROGRAM_NAME_EN": {"zh": "計畫名稱（英文）", "en": "Program name (English)"}, "pm.f.PROGRAM_SHORT": {"zh": "簡稱", "en": "Short name"}, "pm.h.PROGRAM_SHORT": {"zh": "用於信件主旨標籤、標誌與行事曆檔名，例如 PMP。", "en": "Used as the email subject tag, the logo and calendar file names, e.g. PMP."}, "pm.f.PROGRAM_ORG": {"zh": "主辦單位", "en": "Organizer"}, "pm.h.PROGRAM_ORG": {"zh": "顯示於登入頁，並作為新增承辦人員時的預設單位。", "en": "Shown on the sign-in page and used as the default unit for new coordinators."}, "pm.f.PROGRAM_SIGN_ZH": {"zh": "信件署名（中文）", "en": "Email signature (Chinese)"}, "pm.f.PROGRAM_SIGN_EN": {"zh": "信件署名（英文）", "en": "Email signature (English)"}, "pm.h.PROGRAM_SIGN": {"zh": "未填寫時使用「計畫名稱＋計畫辦公室」。", "en": "Leave blank to use the program name followed by Program Office."}, "pm.f.PIC_PWD_PREFIX": {"zh": "承辦人員預設密碼前綴", "en": "Coordinator default password prefix"}, "pm.h.PIC_PWD_PREFIX": {"zh": "2 至 12 個英數字，預設為 pm。新增或重設承辦人員帳號時，預設密碼為前綴加上帳號。", "en": "2 to 12 letters or digits, pm by default. New or reset coordinator accounts get the prefix followed by the username."}, "pm.f.CONTACT_EMAIL": {"zh": "聯絡信箱", "en": "Contact email"}, "pm.brand.title": {"zh": "外觀與品牌", "en": "Look and branding"}, "pm.f.BRAND_PRIMARY": {"zh": "主色", "en": "Primary color"}, "pm.h.BRAND_PRIMARY": {"zh": "用於頁首、按鈕及登入頁背景。", "en": "Used for the header, buttons and the sign-in background."}, "pm.f.BRAND_ACCENT": {"zh": "強調色", "en": "Accent color"}, "pm.h.BRAND_ACCENT": {"zh": "用於標誌點綴、選單標示及副標題。", "en": "Used for logo highlights, the active menu marker and subtitles."}, "pm.f.BRAND_FONT": {"zh": "字型", "en": "Font"}, "pm.f.BRAND_LOGO_TEXT": {"zh": "標誌文字", "en": "Logo text"}, "pm.h.BRAND_LOGO_TEXT": {"zh": "未填寫時使用簡稱；建議 2 至 6 個字元。", "en": "Leave blank to use the short name; 2 to 6 characters work best."}, "pm.f.BRAND_FOOTER_ZH": {"zh": "頁尾文字（中文）", "en": "Footer text (Chinese)"}, "pm.f.BRAND_FOOTER_EN": {"zh": "頁尾文字（英文）", "en": "Footer text (English)"}, "pm.font.default": {"zh": "微軟正黑體（預設）", "en": "Microsoft JhengHei (default)"}, "pm.font.noto": {"zh": "思源黑體", "en": "Noto Sans TC"}, "pm.font.serif": {"zh": "明體", "en": "Serif"}, "pm.font.system": {"zh": "系統預設字型", "en": "System font"}, "pm.color_default": {"zh": "使用預設色", "en": "Use default color"}, "pm.preview": {"zh": "預覽", "en": "Preview"}, "pm.saved": {"zh": "已儲存，網站已套用新設定。", "en": "Saved. The site now uses the new settings."}, "pm.reset": {"zh": "恢復預設", "en": "Restore default"}, "pm.edit": {"zh": "修改", "en": "Edit"}, "pm.terms.desc": {"zh": "介面文字與信件中的角色及對象名稱會依此處設定顯示，例如將「用戶」改為「學員」或「廠商」。未填寫的欄位使用預設值。", "en": "Role and audience names in the interface and emails follow these settings, for example Users can become Trainees or Vendors. Blank fields use the default."}, "pm.terms.col.item": {"zh": "項目", "en": "Item"}, "pm.terms.col.zh": {"zh": "中文", "en": "Chinese"}, "pm.terms.col.en": {"zh": "英文（單數）", "en": "English (singular)"}, "pm.terms.col.pl": {"zh": "英文（複數）", "en": "English (plural)"}, "pm.term.user": {"zh": "參與對象", "en": "Participants"}, "pm.term.pic": {"zh": "承辦窗口", "en": "Coordinators"}, "pm.term.reviewer": {"zh": "審查人員", "en": "Reviewers"}, "pm.term.member": {"zh": "團隊成員", "en": "Team members"}, "pm.term.partner": {"zh": "媒合對照對象", "en": "Matching partners"}, "pm.term.org": {"zh": "單位", "en": "Organizations"}, "pm.term.localtime": {"zh": "時區說明", "en": "Time zone label"}, "pm.texts.desc": {"zh": "可逐條修改網站上的文字。文字中的 {{T.user}} 等標記會依名詞對照替換，修改時請保留。", "en": "Edit any text on the site. Markers such as {{T.user}} are replaced by the terminology settings, so keep them when editing."}, "pm.texts.search": {"zh": "搜尋代碼或文字", "en": "Search by key or text"}, "pm.texts.changed_only": {"zh": "只顯示已修改的項目", "en": "Show changed items only"}, "pm.texts.count": {"zh": "符合 {{n}} 筆，顯示前 {{m}} 筆", "en": "{{n}} matches, showing the first {{m}}"}, "pm.texts.default": {"zh": "預設", "en": "Default"}, "pm.texts.changed": {"zh": "已修改", "en": "Changed"}, "pm.mod.desc": {"zh": "關閉的模組會從所有角色的選單移除。選單名稱可在此改寫，留白則使用預設名稱。", "en": "Disabled modules are removed from every role's menu. You can rename menu items here; leave blank to use the default name."}, "pm.mod.col.module": {"zh": "模組", "en": "Module"}, "pm.mod.col.roles": {"zh": "使用角色", "en": "Used by"}, "pm.mod.col.on": {"zh": "啟用", "en": "On"}, "pm.mod.col.name_zh": {"zh": "選單名稱（中文）", "en": "Menu name (Chinese)"}, "pm.mod.col.name_en": {"zh": "選單名稱（英文）", "en": "Menu name (English)"}, "pm.mod.fixed": {"zh": "首頁與設定固定顯示。", "en": "Home and Settings are always shown."}, "regset.type.file": {"zh": "上傳檔案", "en": "File upload"}, "regset.cond": {"zh": "顯示條件", "en": "Show this question when"}, "regset.cond.none": {"zh": "一律顯示", "en": "Always show"}, "regset.cond.filled": {"zh": "已填答", "en": "is answered"}, "regset.cond.eq": {"zh": "為下列任一選項", "en": "is one of"}, "regset.cond.neq": {"zh": "不是下列選項", "en": "is not one of"}, "regset.cond.vals_ph": {"zh": "多個值請以逗號分隔", "en": "Separate values with commas"}, "regset.cond.badge": {"zh": "條件題", "en": "Conditional"}, "regset.cond.hint": {"zh": "條件不成立時，此題不會顯示，也不需填寫。", "en": "When the condition is not met, the question is hidden and not required."}, "regset.file_hint": {"zh": "填寫者上傳的檔案會列入報名附件，並計入檔案數量與大小上限。", "en": "Uploaded files are saved with the application attachments and count toward the file limits."}, "regset.mail_title": {"zh": "報名成功信", "en": "Confirmation email"}, "regset.mail_on": {"zh": "報名完成後寄信給聯絡人", "en": "Email the contact person after they apply"}, "regset.mail_hint": {"zh": "信件主旨前會自動加上計畫簡稱。點選變數可插入內容，寄出時會替換為實際資料。", "en": "The program short name is added before the subject. Click a variable to insert it; it is replaced with real data when sent."}, "bulk.btn": {"zh": "寄送通知", "en": "Send email"}, "bulk.title": {"zh": "寄送通知給選取的對象", "en": "Send email to selected"}, "bulk.selected": {"zh": "已選取 {{n}} 筆", "en": "{{n}} selected"}, "bulk.template": {"zh": "套用範本", "en": "Template"}, "bulk.no_tpl": {"zh": "不使用範本", "en": "No template"}, "bulk.cc": {"zh": "副本", "en": "Cc"}, "bulk.hint": {"zh": "每位收件對象會分別收到一封信，回覆會寄到您的信箱。變數會依各收件對象的資料替換。", "en": "Each recipient gets a separate email, and replies go to your mailbox. Variables are filled in for each recipient."}, "bulk.mode.off": {"zh": "目前寄信模式為「不寄信」，系統只會記錄，不會實際寄出。", "en": "Mail mode is Off, so emails are logged but not sent."}, "bulk.mode.test": {"zh": "目前寄信模式為「測試」，所有信件會改寄到測試信箱。", "en": "Mail mode is Test, so all emails go to the test address."}, "bulk.send": {"zh": "寄出", "en": "Send"}, "bulk.confirm_btn": {"zh": "確認寄給 {{n}} 筆", "en": "Confirm sending to {{n}}"}, "bulk.done": {"zh": "已寄出 {{n}} 封。", "en": "{{n}} emails sent."}, "bulk.done_off": {"zh": "已記錄 {{n}} 封，因寄信模式為「不寄信」，並未實際寄出。", "en": "{{n}} emails logged. None were sent because mail mode is Off."}, "bulk.no_email": {"zh": "沒有聯絡信箱：", "en": "No email address: "}, "bulk.failed": {"zh": "寄送失敗：", "en": "Failed: "}, "bulk.need_subject": {"zh": "請填寫主旨", "en": "Please enter a subject"}, "bulk.pick_all": {"zh": "全選", "en": "Select all"}};
   var PM_FONTS = {
     '': '"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',
     noto: '"Noto Sans TC","Microsoft JhengHei","微軟正黑體","PingFang TC",-apple-system,"Segoe UI",Roboto,Arial,sans-serif',
@@ -1848,7 +1848,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
   /* ---------- 報名表內容設定（PIC 自訂題目、順序、填答方式） ---------- */
   var REG_META = {};
   REG_SECTIONS.forEach(function (sec) { sec.fields.forEach(function (f) { REG_META[f.k] = f; }); });
-  var CUSTOM_WIDE = ['textarea', 'radio', 'checkboxes'];
+  var CUSTOM_WIDE = ['textarea', 'radio', 'checkboxes', 'file'];
 
   /** 未自訂時的預設報名表（依目前的必填設定） */
   function regDefaultForm(required) {
@@ -1872,6 +1872,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
         } else {
           c.k = 'CQ_' + it.q; c.q = it.q; c.type = it.type; c.wide = CUSTOM_WIDE.indexOf(it.type) >= 0 ? 1 : 0;
           if (it.opts) c.opts = optsFromDef(it.opts);
+          if (it.cond) c.cond = it.cond;
         }
         c.req = it.req ? 1 : 0; c.labelText = Ltxt(it.label); c.helpText = Ltxt(it.help);
         return c;
@@ -1883,6 +1884,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     var out = {};
     sections.forEach(function (sec) { sec.fields.forEach(function (f) {
       if (!f.q) return;
+      var wrap = form.querySelector('[data-fk="' + f.k + '"]');
+      if (wrap && wrap.hidden) { out[f.q] = f.type === 'checkboxes' || f.type === 'file' ? [] : ''; return; }
+      if (f.type === 'file') {
+        var fi = form.querySelector('input[name="' + f.k + '"]');
+        out[f.q] = fi && fi.files ? Array.prototype.map.call(fi.files, function (x) { return fileQName(f, x.name); }) : [];
+        return;
+      }
       if (f.type === 'checkboxes') {
         out[f.q] = Array.prototype.filter.call(form.querySelectorAll('input[name^="' + f.k + '__"]'), function (c) { return c.checked; }).map(function (c) { return c.dataset.val; });
       } else {
@@ -1891,6 +1899,40 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       }
     }); });
     return out;
+  }
+  /** 檔案題上傳的檔名：題目名稱加原檔名 */
+  function fileQName(f, name) {
+    var lbl = String(fieldLabel(f) || f.k || '').replace(/[\\/:*?"<>|]/g, '').trim().slice(0, 40);
+    return (lbl ? lbl + '_' : '') + name;
+  }
+  /** 條件題：讀取來源欄位目前的答案 */
+  function condVal(form, k) {
+    var w = form.querySelector('[data-fk="' + k + '"]');
+    if (w && w.hidden) return [];
+    var boxes = form.querySelectorAll('input[name^="' + k + '__"]');
+    if (boxes.length) return Array.prototype.filter.call(boxes, function (c) { return c.checked; }).map(function (c) { return c.dataset.val; });
+    var el = form.querySelector('[name="' + k + '"]');
+    if (!el) return [];
+    if (el.type === 'radio') { var c = form.querySelector('[name="' + k + '"]:checked'); return c ? [c.value] : []; }
+    if (el.type === 'checkbox') return el.checked ? ['TRUE'] : [];
+    if (el.type === 'file') return el.files && el.files.length ? ['1'] : [];
+    var v = String(el.value || '').trim();
+    return v ? [v] : [];
+  }
+  /** 條件題：依目前答案顯示或隱藏題目 */
+  function applyConds(form) {
+    if (!form || !form.querySelector('[data-cond]')) return;
+    for (var pass = 0; pass < 3; pass++) {
+      Array.prototype.forEach.call(form.querySelectorAll('[data-cond]'), function (w) {
+        var c; try { c = JSON.parse(w.dataset.cond); } catch (e) { return; }
+        if (!c || !c.src) return;
+        var key = c.src.slice(2), k = c.src.charAt(0) === 'q' ? 'CQ_' + key : key;
+        var list = condVal(form, k), vals = c.vals || [];
+        var hit = list.some(function (x) { return vals.indexOf(x) >= 0; });
+        var ok = c.op === 'eq' ? hit : (c.op === 'neq' ? (list.length > 0 && !hit) : list.length > 0);
+        w.hidden = !ok;
+      });
+    }
   }
   /** 新創資料加上自訂問題的回答（顯示用） */
   function withCustom(info, custom) {
@@ -1932,9 +1974,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     var req = f.req ? '<span class="req">*</span>' : '';
     var cls = 'field' + (f.wide ? ' wide' : '');
     var dis = readOnly ? ' disabled' : '';
+    var attrs = ' data-fk="' + esc(f.k) + '"' + (f.cond ? ' data-cond="' + esc(JSON.stringify(f.cond)) + '"' : '');
     if (type === 'checkbox') {
       var on = v === true || /^(v|true|1|yes)$/i.test(String(v));
-      return '<div class="' + cls + '"><label class="check"><input type="checkbox" name="' + f.k + '"' + (on ? ' checked' : '') + dis + '>' + esc(fieldLabel(f)) + '</label></div>';
+      return '<div class="' + cls + '"' + attrs + '><label class="check"><input type="checkbox" name="' + f.k + '"' + (on ? ' checked' : '') + dis + '>' + esc(fieldLabel(f)) + '</label></div>';
     }
     var input;
     if (type === 'textarea') {
@@ -1946,6 +1989,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
           '<label class="check"><input type="radio" name="' + f.k + '" value="' + esc(o.v) + '"' + (vals.indexOf(o.v) >= 0 ? ' checked' : '') + dis + '>' + esc(o.l) + '</label>' :
           '<label class="check"><input type="checkbox" name="' + f.k + '__' + i + '" data-val="' + esc(o.v) + '"' + (vals.indexOf(o.v) >= 0 ? ' checked' : '') + dis + '>' + esc(o.l) + '</label>';
       }).join('') + '</div>';
+    } else if (type === 'file') {
+      var fnames = [].concat(v || []);
+      input = readOnly ? '<div class="small">' + esc(fnames.join('、') || '-') + '</div>' :
+        '<input type="file" name="' + f.k + '" data-fileq="' + esc(f.q || '') + '" multiple' +
+        (S.regCfg && S.regCfg.fileExt ? ' accept=".' + S.regCfg.fileExt.join(',.') + '"' : '') + dis + '>';
     } else if (type === 'select') {
       var opts = fieldOpts(f).slice();
       if (v && !opts.some(function (o) { return o.v === v; })) opts.push({ v: v, l: v });
@@ -1957,11 +2005,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       input = '<input name="' + f.k + '" type="' + (['email', 'date', 'number', 'url'].indexOf(type) >= 0 ? type : 'text') + '" value="' + esc(v) + '"' +
         (type === 'tz' ? ' list="tz-list" placeholder="Asia/Taipei"' : '') + (f.list ? ' list="' + f.list + '"' : '') + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + dis + '>';
     }
-    return '<div class="' + cls + '"><label>' + esc(fieldLabel(f)) + req + '</label>' + input +
+    return '<div class="' + cls + '"' + attrs + '><label>' + esc(fieldLabel(f)) + req + '</label>' + input +
       (f.helpText ? '<span class="hint">' + esc(f.helpText) + '</span>' : (f.hint ? '<span class="hint">' + esc(t(f.hint)) + '</span>' : '')) + '</div>';
   }
 
   function fieldText(f, val) {
+    if (f.type === 'file') return [].concat(val || []).join('、');
     if (f.type === 'checkbox') return /^(v|true|1|yes)$/i.test(String(val)) ? t('common.yes') : '';
     if (f.type === 'select' || f.type === 'radio' || f.type === 'checkboxes') {
       var opts = fieldOpts(f);
@@ -2289,6 +2338,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
         '<div class="form-msg err" id="reg-msg"></div>' +
         '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit">' + esc(t('reg.submit')) + '</button>' + back + '</div>' +
       '</form>';
+      applyConds($('#reg-form'));
     };
     if (S.regCfg) return go(S.regCfg);
     api('reg.config').then(go).catch(function (e) { $('#reg-body').innerHTML = '<div class="card">' + esc(errMsg(e)) + '</div>'; });
@@ -2315,6 +2365,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     var missing = [];
     var secs = regSections(S.regCfg), custom = collectCustom(form, secs);
     secs.forEach(function (sec) { sec.fields.forEach(function (f) {
+      var wrap = form.querySelector('[data-fk="' + f.k + '"]');
+      if (wrap && wrap.hidden) return;
       var val = f.q ? custom[f.q] : d[f.k];
       if (f.req && !(Array.isArray(val) ? val.length : String(val || '').trim())) missing.push(fieldLabel(f));
     }); });
@@ -2327,18 +2379,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     if (d.Password !== d.Password2) { msg.textContent = t('pwd.mismatch'); return; }
     delete d.Password2;
     var fileInput = form.querySelector('input[name=Attachments]');
-    var files = fileInput && fileInput.files ? Array.prototype.slice.call(fileInput.files) : [];
+    var files = (fileInput && fileInput.files ? Array.prototype.slice.call(fileInput.files) : []).map(function (x) { return { file: x, name: x.name }; });
+    Array.prototype.forEach.call(form.querySelectorAll('input[type=file][data-fileq]'), function (fi) {
+      var w = fi.closest('[data-fk]'); if (w && w.hidden) return;
+      var fdef = { k: fi.name };
+      secs.forEach(function (sec) { sec.fields.forEach(function (x) { if (x.k === fi.name) fdef = x; }); });
+      Array.prototype.forEach.call(fi.files || [], function (x) { files.push({ file: x, name: fileQName(fdef, x.name) }); });
+    });
     var cfg = S.regCfg, total = 0;
     if (files.length > cfg.maxFiles) { msg.textContent = t('err.ERR_FILE_COUNT'); return; }
     for (var i = 0; i < files.length; i++) {
-      total += files[i].size;
-      if (files[i].size > cfg.maxFileMb * 1048576) { msg.textContent = t('err.ERR_FILE_SIZE') + '：' + files[i].name; return; }
+      total += files[i].file.size;
+      if (files[i].file.size > cfg.maxFileMb * 1048576) { msg.textContent = t('err.ERR_FILE_SIZE') + '：' + files[i].name; return; }
     }
     if (total > cfg.maxTotalMb * 1048576) { msg.textContent = t('err.ERR_FILE_SIZE'); return; }
     delete d.Attachments;
     S.regDraft = {}; Object.keys(d).forEach(function (k) { if (k !== 'Password') S.regDraft[k] = d[k]; });
     setBusy(btn, true);
-    Promise.all(files.map(readFileB64)).then(function (list) {
+    Promise.all(files.map(function (w) { return readFileB64(w.file).then(function (r) { r.name = w.name; return r; }); })).then(function (list) {
       d.Attachments = list;
       return api('reg.submit', d);
     }).then(function (r) {
@@ -2407,7 +2465,19 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
         '<option value="alpha"' + (f.sort === 'alpha' ? ' selected' : '') + '>' + esc(t('stu.sort_alpha')) + '</option></select>' +
       '<label class="check"><input type="checkbox" id="stu-selonly"' + (f.selectedOnly ? ' checked' : '') + '>' + esc(t('stu.only_selected')) + '</label>' +
       '<label class="check"><input type="checkbox" id="stu-mine"' + (f.mine ? ' checked' : '') + '>' + esc(t('stu.mine')) + '</label>' +
-      '<span class="muted small" id="stu-count"></span>';
+      '<span class="muted small" id="stu-count"></span>' +
+      '<button type="button" class="btn btn-secondary btn-sm" id="stu-bulk" data-act="bulk-mail" style="margin-left:auto" disabled>' + esc(t('bulk.btn')) + '</button>';
+    bulkBtnRefresh();
+  }
+  /** 批次寄信：勾選數量與按鈕 */
+  function bulkPicked() {
+    var ids = S.stu ? S.stu.startups.map(function (s) { return s.StartupID; }) : [];
+    return Object.keys(S.stuPick || {}).filter(function (id) { return S.stuPick[id] && ids.indexOf(id) >= 0; });
+  }
+  function bulkBtnRefresh() {
+    var b = $('#stu-bulk'); if (!b) return;
+    var n = bulkPicked().length;
+    b.disabled = !n; b.textContent = t('bulk.btn') + (n ? '（' + n + '）' : '');
   }
 
   function drawStuTable() {
@@ -2427,12 +2497,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     });
     var cnt = $('#stu-count'); if (cnt) cnt.textContent = t('stu.count', { n: list.length });
     if (!list.length) { box.innerHTML = '<div class="table-wrap"><div class="empty">' + esc(t('common.empty')) + '</div></div>'; return; }
+    S.stuPick = S.stuPick || {};
+    S.stuShown = list.map(function (s) { return s.StartupID; });
+    var allOn = list.every(function (s) { return S.stuPick[s.StartupID]; });
     box.innerHTML = '<div class="table-wrap"><table class="tbl clickable"><thead><tr>' +
+      '<th data-act="stop" style="width:32px"><input type="checkbox" id="stu-pick-all" title="' + esc(t('bulk.pick_all')) + '" aria-label="' + esc(t('bulk.pick_all')) + '"' + (allOn ? ' checked' : '') + '></th>' +
       ['stu.col.id', 'stu.col.name', 'stu.col.country', 'stu.col.status', 'stu.rank_label', 'stu.col.pics', 'stu.col.accounts']
         .map(function (k) { return '<th>' + esc(t(k)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       list.map(function (s) {
         var nm = s.TeamName || s.CompanyName;
         return '<tr data-act="stu-open" data-id="' + esc(s.StartupID) + '">' +
+          '<td data-act="stop"><input type="checkbox" class="stu-pick" data-id="' + esc(s.StartupID) + '"' + (S.stuPick[s.StartupID] ? ' checked' : '') + ' aria-label="' + esc(nm) + '"></td>' +
           '<td class="small muted">' + esc(s.StartupID) + '</td>' +
           '<td class="cell-wide" title="' + esc(s.CompanyName) + '"><strong>' + esc(nm) + '</strong>' +
             (s.ReviewExempt ? ' <span class="badge blue">' + esc(t('stu.exempt')) + '</span>' : '') + '</td>' +
@@ -2443,6 +2518,57 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
           '<td class="small cell-wide" title="' + esc(s.PICNames.join(', ')) + '">' + esc(s.PICNames.join(', ')) + '</td>' +
           '<td class="small muted">' + esc(s.Accounts) + '</td></tr>';
       }).join('') + '</tbody></table></div>';
+    bulkBtnRefresh();
+  }
+
+  /* ---------- 批次寄信：以通知範本個別寄給勾選的對象 ---------- */
+  var BULK_VARS = ['公司名稱', '簡稱', '聯絡人', '年度', '計畫名稱', '署名', '負責人員', '網站'];
+  function openBulkMail() {
+    var ids = bulkPicked();
+    if (!ids.length) return;
+    Promise.all([api('tpl.list').catch(function () { return { templates: [] }; }), api('mail.settingsGet').catch(function () { return {}; })]).then(function (r) {
+      S.bulk = { ids: ids, templates: (r[0] && r[0].templates) || [], mode: r[1] && r[1].mode };
+      var names = S.stu.startups.filter(function (s) { return ids.indexOf(s.StartupID) >= 0; }).map(function (s) { return s.TeamName || s.CompanyName; });
+      var modeNote = S.bulk.mode === 'off' ? t('bulk.mode.off') : (S.bulk.mode === 'test' ? t('bulk.mode.test') : '');
+      var body = '<form id="bulk-form" data-form="bulk">' +
+        '<p class="hint">' + esc(t('bulk.selected', { n: ids.length })) + '：' + esc(names.join(', ')) + '</p>' +
+        (modeNote ? '<div class="note-warn">' + esc(modeNote) + '</div>' : '') +
+        '<div class="grid-2"><div class="field"><label>' + esc(t('bulk.template')) + '</label><select id="bulk-tpl"><option value="">' + esc(t('bulk.no_tpl')) + '</option>' +
+          S.bulk.templates.map(function (x) { return '<option value="' + esc(x.TemplateID) + '">' + esc(x.Name) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label>' + esc(t('bulk.cc')) + '</label><input type="text" id="bulk-cc" placeholder="name@example.com"></div>' +
+        '<div class="field wide"><label>' + esc(t('tpl.subject')) + '<span class="req">*</span></label><input type="text" id="bulk-subject"></div>' +
+        '<div class="field wide"><label>' + esc(t('tpl.body')) + '</label><textarea id="bulk-body" rows="12"></textarea></div>' +
+        '<div class="field wide"><label>' + esc(t('tpl.vars')) + '</label><div class="chips">' + BULK_VARS.map(function (v) {
+          return '<button type="button" class="chip-btn" data-act="bulk-var" data-v="' + esc(v) + '">{{' + esc(v) + '}}</button>'; }).join('') + '</div>' +
+          '<span class="hint">' + esc(t('bulk.hint')) + '</span></div></div>' +
+        '<div class="form-msg err" id="bulk-msg"></div></form>';
+      openModal(t('bulk.title'), body, '<button class="btn btn-secondary" data-act="modal-close">' + esc(t('common.cancel')) + '</button>' +
+        '<button class="btn" data-act="bulk-send">' + esc(t('bulk.send')) + '</button>', 'lg');
+      S.bulkFocus = 'bulk-body';
+      ['bulk-subject', 'bulk-body'].forEach(function (id) { $('#' + id).addEventListener('focus', function () { S.bulkFocus = id; }); });
+      $('#bulk-tpl').addEventListener('change', function (e) {
+        var x = S.bulk.templates.filter(function (y) { return y.TemplateID === e.target.value; })[0];
+        if (x) { $('#bulk-subject').value = x.Subject || ''; $('#bulk-body').value = x.Body || ''; }
+      });
+    }).catch(function (e) { toast(errMsg(e), 'err'); });
+  }
+  function sendBulkMail(btn) {
+    var subject = $('#bulk-subject').value.trim(), body = $('#bulk-body').value, msg = $('#bulk-msg');
+    msg.textContent = '';
+    if (!subject) { msg.textContent = t('bulk.need_subject'); return; }
+    var n = S.bulk.ids.length;
+    if (!btn.dataset.ok) { btn.dataset.ok = '1'; btn.textContent = t('bulk.confirm_btn', { n: n }); return; }
+    var cc = $('#bulk-cc').value.split(/[\s,;，；]+/).filter(function (x) { return /\S+@\S+\.\S+/.test(x); });
+    setBusy(btn, true);
+    api('mail.bulk', { StartupIDs: S.bulk.ids, Subject: subject, Body: body, Cc: cc.join(',') }).then(function (r) {
+      var lines = [r.mode === 'off' ? t('bulk.done_off', { n: r.sent }) : t('bulk.done', { n: r.sent })];
+      if (r.mode === 'test') lines.push(t('bulk.mode.test'));
+      if (r.noEmail && r.noEmail.length) lines.push(t('bulk.no_email') + r.noEmail.join(', '));
+      if (r.failed && r.failed.length) lines.push(t('bulk.failed') + r.failed.join(', '));
+      S.stuPick = {}; drawStuTable();
+      openModal(t('bulk.title'), lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join(''),
+        '<button class="btn" data-act="modal-close">' + esc(t('common.close')) + '</button>');
+    }).catch(function (e) { setBusy(btn, false); delete btn.dataset.ok; btn.textContent = t('bulk.send'); msg.textContent = errMsg(e); });
   }
 
   /** 在新創清單直接修改審查結果 */
@@ -2459,7 +2585,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
   }
 
   /* ---------- 報名表設定：開放時間與報名表內容（類似 Google 表單） ---------- */
-  var RF_TYPES = ['text', 'textarea', 'radio', 'checkboxes', 'select', 'date', 'number', 'email', 'url'];
+  var RF_TYPES = ['text', 'textarea', 'radio', 'checkboxes', 'select', 'date', 'number', 'email', 'url', 'file'];
+  var RF_MAIL_VARS = ['公司名稱', '簡稱', '聯絡人', '帳號', '年度', '計畫名稱', '署名', '網站'];
   var RF_OPT_TYPES = ['radio', 'checkboxes', 'select'];
   var RF_SYS_OPTS = ['ApplyType', 'EmployeeRange', 'FundingStage'];
 
@@ -2468,6 +2595,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
       var keep = S.rf && S.rf.dirty;
       if (!keep) S.rf = { form: JSON.parse(JSON.stringify(d.form || regDefaultForm(d.required))), locked: d.locked, open: null, dirty: false, preview: false };
       S.rf.locked = d.locked;
+      if (!keep || !S.rf.mail) S.rf.mail = d.mail ? { on: !!d.mail.on, subject: d.mail.subject || '', body: d.mail.body || '', vars: d.mail.vars || RF_MAIL_VARS } : null;
+      var rm = S.rf.mail;
+      var mailHtml = rm ? '<div class="card rf-mail" style="margin-top:14px"><h3>' + esc(t('regset.mail_title')) + '</h3>' +
+        '<label class="check"><input type="checkbox" id="rmail-on"' + (rm.on ? ' checked' : '') + '>' + esc(t('regset.mail_on')) + '</label>' +
+        '<div class="field"><label>' + esc(t('tpl.subject')) + '</label><input type="text" id="rmail-subject" value="' + esc(rm.subject) + '"></div>' +
+        '<div class="field"><label>' + esc(t('tpl.body')) + '</label><textarea id="rmail-body" rows="8">' + esc(rm.body) + '</textarea></div>' +
+        '<div class="chips">' + (rm.vars || RF_MAIL_VARS).map(function (v) { return '<button type="button" class="chip-btn" data-act="rmail-var" data-v="' + esc(v) + '">{{' + esc(v) + '}}</button>'; }).join('') + '</div>' +
+        '<span class="hint">' + esc(t('regset.mail_hint')) + '</span></div>' : '';
       var body = '<form id="regset-form" data-form="regset">' +
         (keep ? '<div class="draft-bar"><span>' + esc(t('regset.unsaved')) + '</span><button type="button" class="link-btn small" data-act="rf-discard">' + esc(t('draft.discard')) + '</button></div>' : '') +
         '<div class="grid-2">' +
@@ -2479,12 +2614,56 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
           '<button type="button" class="btn btn-secondary btn-sm" data-act="rf-reset">' + esc(t('regset.reset')) + '</button>' +
           '<button type="button" class="btn btn-secondary btn-sm" data-act="rf-sec-add">+ ' + esc(t('regset.add_section')) + '</button></div></div>' +
         '<p class="hint">' + esc(t('regset.form_hint')) + '</p>' +
-        '<div id="rf-body"></div><div id="rf-preview"></div>' +
+        '<div id="rf-body"></div><div id="rf-preview"></div>' + mailHtml +
         '<div class="form-msg err" id="regset-msg"></div></form>';
       openModal(t('regset.title'), body, '<button class="btn btn-secondary" data-act="modal-close">' + esc(t('common.cancel')) + '</button>' +
         '<button class="btn" data-act="regset-save">' + esc(t('common.save')) + '</button>', 'lg');
       drawRegForm();
+      S.rmFocus = 'rmail-body';
+      ['rmail-subject', 'rmail-body'].forEach(function (id) { var el = $('#' + id); if (el) el.addEventListener('focus', function () { S.rmFocus = id; }); });
     }).catch(function (e) { toast(errMsg(e), 'err'); });
+  }
+
+  /** 條件題可選的來源題目 */
+  function rfCondSources(self) {
+    var out = [];
+    S.rf.form.sections.forEach(function (sec) { (sec.items || []).forEach(function (x) {
+      if (x === self || x.hidden) return;
+      if (x.q) out.push({ v: 'q:' + x.q, l: rfItemLabel(x) });
+      else if (x.f && REG_META[x.f]) out.push({ v: 'f:' + x.f, l: rfItemLabel(x) });
+    }); });
+    return out;
+  }
+  function rfSrcItem(src) {
+    var hit = null;
+    S.rf.form.sections.forEach(function (sec) { (sec.items || []).forEach(function (x) {
+      if ((src.charAt(0) === 'q' && x.q === src.slice(2)) || (src.charAt(0) === 'f' && x.f === src.slice(2))) hit = x;
+    }); });
+    return hit;
+  }
+  function rfSrcOpts(src) {
+    var x = rfSrcItem(src); if (!x) return [];
+    if (x.q) return RF_OPT_TYPES.indexOf(x.type) >= 0 ? optsFromDef(x.opts) : [];
+    if (REG_META[x.f] && REG_META[x.f].type === 'checkbox') return [];
+    if (x.opts && x.opts.length) return optsFromDef(x.opts);
+    return optList(x.f).filter(function (o) { return o.v; });
+  }
+  function rfCondHtml(it, key) {
+    var c = it.cond || null, srcs = rfCondSources(it);
+    if (c && !srcs.some(function (o) { return o.v === c.src; })) srcs.push({ v: c.src, l: c.src });
+    var vals = '';
+    if (c && c.op !== 'filled') {
+      var opts = rfSrcOpts(c.src), cur = c.vals || [];
+      vals = opts.length ? '<div class="opt-list">' + opts.map(function (o) {
+        return '<label class="check small"><input type="checkbox" data-rf="cond.val" data-k="' + key + '" data-v="' + esc(o.v) + '"' + (cur.indexOf(o.v) >= 0 ? ' checked' : '') + '>' + esc(o.l) + '</label>';
+      }).join('') + '</div>' : '<input type="text" data-rf="cond.vals" data-k="' + key + '" value="' + esc(cur.join(', ')) + '" placeholder="' + esc(t('regset.cond.vals_ph')) + '">';
+    }
+    return '<div class="field wide rf-cond"><label>' + esc(t('regset.cond')) + '</label><div class="toolbar" style="margin:0">' +
+      '<select data-rf="cond.src" data-k="' + key + '"><option value="">' + esc(t('regset.cond.none')) + '</option>' + srcs.map(function (o) {
+        return '<option value="' + esc(o.v) + '"' + (c && c.src === o.v ? ' selected' : '') + '>' + esc(o.l) + '</option>'; }).join('') + '</select>' +
+      (c ? '<select data-rf="cond.op" data-k="' + key + '">' + ['filled', 'eq', 'neq'].map(function (op) {
+        return '<option value="' + op + '"' + (c.op === op ? ' selected' : '') + '>' + esc(t('regset.cond.' + op)) + '</option>'; }).join('') + '</select>' : '') +
+      '</div>' + vals + '<span class="hint">' + esc(t('regset.cond.hint')) + '</span></div>';
   }
 
   function rfItemLabel(it) {
@@ -2527,6 +2706,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
               return '<option value="' + o.i + '"' + (o.i === si ? ' selected' : '') + '>' + esc(o.l) + '</option>'; }).join('') + '</select></div>' +
             (showOpts ? '<div class="field wide"><label>' + esc(t('regset.q_opts')) + '</label><textarea rows="4" data-rf="opts" data-k="' + key + '" placeholder="' + esc(t('regset.opts_ph')) + '">' +
               esc(rfOptsText(it.opts && it.opts.length ? it.opts : (it.f ? rfDefaultOpts(it.f) : []))) + '</textarea><span class="hint">' + esc(t('regset.opts_hint')) + '</span></div>' : '') +
+            (it.q && it.type === 'file' ? '<p class="hint wide" style="grid-column:1/-1;margin:0">' + esc(t('regset.file_hint')) + '</p>' : '') +
+            (it.q ? rfCondHtml(it, key) : '') +
             '</div>';
         }
         return '<div class="rf-item' + (it.hidden ? ' is-hidden' : '') + (open ? ' is-open' : '') + '">' +
@@ -2534,6 +2715,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
             '<button type="button" class="icon-btn" data-act="rf-down" data-k="' + key + '"' + (ii === sec.items.length - 1 ? ' disabled' : '') + ' aria-label="down">&#9660;</button></span>' +
           '<button type="button" class="rf-name link-btn" data-act="rf-open" data-k="' + key + '">' + esc(rfItemLabel(it)) + (it.req ? '<span class="req">*</span>' : '') + '</button>' +
           '<span class="badge' + (it.q ? ' blue' : '') + '">' + esc(rfTypeLabel(it)) + '</span>' +
+          (it.cond ? '<span class="badge">' + esc(t('regset.cond.badge')) + '</span>' : '') +
           '<span class="rf-flags">' +
             '<label class="check small"><input type="checkbox" data-rf="req" data-k="' + key + '"' + (it.req ? ' checked' : '') + (locked || cb ? ' disabled' : '') + '>' + esc(t('regset.req')) + '</label>' +
             '<label class="check small"><input type="checkbox" data-rf="show" data-k="' + key + '"' + (!it.hidden ? ' checked' : '') + (locked ? ' disabled' : '') + '>' + esc(t('regset.show')) + '</label>' +
@@ -2566,6 +2748,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     var key = el.dataset.k, f = el.dataset.rf;
     if (/^(title|desc)\./.test(f)) { var sec = S.rf.form.sections[Number(key)]; sec[f.split('.')[0]][f.split('.')[1]] = el.value; return rfTouch(false); }
     var at = rfAt(key), it = at.sec.items[at.ii];
+    if (f === 'cond.src') { if (!el.value) delete it.cond; else it.cond = { src: el.value, op: 'filled', vals: [] }; return rfTouch(true); }
+    if (f === 'cond.op') { if (it.cond) it.cond.op = el.value; return rfTouch(true); }
+    if (f === 'cond.val') {
+      if (!it.cond) return; var vs = it.cond.vals || (it.cond.vals = []), cv = el.dataset.v, ci = vs.indexOf(cv);
+      if (el.checked && ci < 0) vs.push(cv); if (!el.checked && ci >= 0) vs.splice(ci, 1); return rfTouch(false);
+    }
+    if (f === 'cond.vals') { if (it.cond) it.cond.vals = el.value.split(/[,，、]/).map(function (x) { return x.trim(); }).filter(String); return rfTouch(false); }
     if (/^(label|help)\./.test(f)) { it[f.split('.')[0]][f.split('.')[1]] = el.value; return rfTouch(false); }
     if (f === 'opts') { it.opts = rfOptsParse(el.value); return rfTouch(false); }
     if (f === 'req') { it.req = el.checked; return rfTouch(true); }
@@ -2582,7 +2771,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     var f = $('#regset-form');
     var openAt = normDateTime(f.querySelector('[name=openAt]').value), closeAt = normDateTime(f.querySelector('[name=closeAt]').value);
     setBusy(btn, true);
-    api('reg.settingsSave', { openAt: openAt, closeAt: closeAt, form: S.rf.form }).then(function () {
+    var payload = { openAt: openAt, closeAt: closeAt, form: S.rf.form };
+    if (S.rf.mail && $('#rmail-body')) payload.mail = { on: $('#rmail-on').checked, subject: $('#rmail-subject').value, body: $('#rmail-body').value };
+    api('reg.settingsSave', payload).then(function () {
       S.regCfg = null; S.rf = null; closeModal(); toast(t('acc.saved'), 'ok');
     }).catch(function (e) { setBusy(btn, false); $('#regset-msg').textContent = errMsg(e); });
   }
@@ -4689,7 +4880,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     'rf-open': function (el) { var at = rfAt(el.dataset.k), it = at.sec.items[at.ii], id = it.f || it.q; S.rf.open = S.rf.open === id ? null : id; drawRegForm(); },
     'rf-up': function (el) { var at = rfAt(el.dataset.k); rfMove(at.sec.items, at.ii, -1); rfTouch(true); },
     'rf-down': function (el) { var at = rfAt(el.dataset.k); rfMove(at.sec.items, at.ii, 1); rfTouch(true); },
-    'rf-del': function (el) { var at = rfAt(el.dataset.k); at.sec.items.splice(at.ii, 1); rfTouch(true); },
+    'rf-del': function (el) {
+      var at = rfAt(el.dataset.k), gone = at.sec.items[at.ii], src = gone && (gone.q ? 'q:' + gone.q : 'f:' + gone.f);
+      at.sec.items.splice(at.ii, 1);
+      S.rf.form.sections.forEach(function (sec) { (sec.items || []).forEach(function (x) { if (x.cond && x.cond.src === src) delete x.cond; }); });
+      rfTouch(true);
+    },
+    'rmail-var': function (el) { var ta = $('#' + (S.rmFocus || 'rmail-body')); if (ta) { insertAtCursor(ta, '{{' + el.dataset.v + '}}'); if (S.rf && S.rf.mail) { S.rf.mail[ta.id.slice(6)] = ta.value; S.rf.dirty = true; } } },
     'rf-add': function (el) {
       var F = S.rf.form, q = 'Q' + (F.nextQ = Math.max(F.nextQ || 1, 1)); F.nextQ++;
       F.sections[Number(el.dataset.k)].items.push({ q: q, type: 'text', req: false, hidden: false, label: { zh: t('regset.new_q'), en: 'New question' }, help: {} });
@@ -4770,6 +4967,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     'dt-pick': function (el) { dtPick(el); },
     'reg-settings': function () { openRegSettings(); },
     'regset-save': function (el) { saveRegSettings(el); },
+    'bulk-mail': function () { openBulkMail(); },
+    'bulk-send': function (el) { sendBulkMail(el); },
+    'bulk-var': function (el) { var ta = $('#' + (S.bulkFocus || 'bulk-body')); if (ta) insertAtCursor(ta, '{{' + el.dataset.v + '}}'); },
     'ev-part-none': function () { Array.prototype.forEach.call(document.querySelectorAll('#ev-form input[name^="C_"]'), function (c) { c.checked = false; }); evAttRefresh(); },
     'ev-notify': function () { openNotify(S.ev.cur.event.EventID); },
     'nt-open': function () { ntOpen(); },
@@ -5100,6 +5300,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
   });
 
   document.addEventListener('input', function (e) {
+    if (e.target && e.target.form && e.target.form.id === 'reg-form') applyConds(e.target.form);
+    if (e.target && (e.target.id === 'rmail-subject' || e.target.id === 'rmail-body') && S.rf && S.rf.mail) { S.rf.mail[e.target.id.slice(6)] = e.target.value; S.rf.dirty = true; }
     if (e.target && e.target.dataset && e.target.dataset.rf && (e.target.tagName === 'TEXTAREA' || e.target.type === 'text')) rfInput(e.target);
     if (e.target && e.target.id === 'pm-txt-q') { S.pmTxt.q = e.target.value; clearTimeout(S.pmTxt.qt); S.pmTxt.qt = setTimeout(pmTxtDraw, 250); }
     if (e.target && e.target.dataset && e.target.dataset.pmColor) { var tf = e.target.form.elements[e.target.dataset.pmColor]; if (tf) tf.value = e.target.value; }
@@ -5127,6 +5329,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
   });
 
   document.addEventListener('change', function (e) {
+    if (e.target && e.target.form && e.target.form.id === 'reg-form') applyConds(e.target.form);
+    if (e.target && e.target.classList && e.target.classList.contains('stu-pick')) { S.stuPick = S.stuPick || {}; S.stuPick[e.target.dataset.id] = e.target.checked; bulkBtnRefresh(); }
+    if (e.target && e.target.id === 'stu-pick-all') { S.stuPick = S.stuPick || {}; (S.stuShown || []).forEach(function (id) { S.stuPick[id] = e.target.checked; }); drawStuTable(); }
+    if (e.target && e.target.id === 'rmail-on' && S.rf && S.rf.mail) { S.rf.mail.on = e.target.checked; S.rf.dirty = true; }
     if (e.target && e.target.dataset && e.target.dataset.rf && (e.target.type === 'checkbox' || e.target.tagName === 'SELECT')) rfInput(e.target);
     if (e.target && e.target.dataset && e.target.dataset.meFlag) {
       var me = S.me, cb = e.target, upd = { DisplayNameZh: me.DisplayNameZh, DisplayNameEn: me.DisplayNameEn, DefaultLang: me.DefaultLang };
