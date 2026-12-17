@@ -500,6 +500,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .tbl th{background:linear-gradient(180deg,#f8fafd,#eff3f9);letter-spacing:.5px;font-size:11.5px}
 .tbl tr:hover td{background:color-mix(in srgb,var(--accent) 4%,#fff)}
 .badge{border:1px solid rgba(15,35,80,.06)}
+/* 歡迎橫幅與深色卡片：網格與光暈 */
+.card.space-bg{border:1px solid rgba(120,170,255,.2);box-shadow:0 14px 40px rgba(4,10,32,.28)}
+.card.space-bg>*{position:relative;z-index:1}
+.card.space-bg::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(120,180,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(120,180,255,.09) 1px,transparent 1px);
+  background-size:32px 32px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 55%);mask-image:linear-gradient(90deg,transparent 0%,#000 55%)}
+.card.space-bg::after{content:'';position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;pointer-events:none;z-index:0;
+  border:1px solid color-mix(in srgb,var(--cyan) 45%,transparent);box-shadow:0 0 0 28px rgba(63,208,255,.04),0 0 0 56px rgba(63,208,255,.025),0 0 60px rgba(63,208,255,.25) inset}
+.card.space-bg.has-hero::before,.card.space-bg.has-hero::after{display:none}
+.card h3{display:flex;align-items:center;gap:8px}
 /* 登入頁：網格與光暈 */
 .login-wrap.space-bg::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
   background-image:linear-gradient(rgba(120,180,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,180,255,.08) 1px,transparent 1px);
