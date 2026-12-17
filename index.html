@@ -971,7 +971,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     { id: 'schedule', ico: 'calendar', roles: ['PIC', 'STARTUP'] },
     { id: 'meetings', ico: 'chat', roles: ['PIC', 'STARTUP'] },
     { id: 'matching', ico: 'nodes', roles: ['PIC'] },
-    { id: 'templates', ico: 'mail', roles: ['PIC'] },
     { id: 'review', ico: 'star', roles: ['REVIEWER'] },
     { id: 'myapp', ico: 'file', roles: ['STARTUP'] },
     { id: 'submit', ico: 'upload', roles: ['STARTUP'] },
@@ -999,6 +998,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
   function renderShell() {
     var off = pmModulesOff();
     var items = NAV.filter(function (n) { return n.roles.indexOf(S.me.Role) >= 0 && off.indexOf(n.id) < 0; });
+    if (S.view === 'templates') { S.setTab = 'templates'; S.view = 'settings'; }
     if (S.view === 'site' || S.view === 'password') { S.setTab = S.view === 'site' ? 'site' : 'personal'; S.view = 'settings'; }
     if (!items.some(function (n) { return n.id === S.view; })) S.view = 'home';
     var nav = items.map(function (n) {
@@ -1084,8 +1084,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     if (S.view === 'submit') return viewMySubmissions(main);
     if (S.view === 'schedule') return viewSchedule(main);
     if (S.view === 'meetings') return viewMeetings(main);
-    if (S.view === 'templates') return viewTemplates(main);
     if (S.view === 'matching') return viewMatching(main);
+    if (S.view === 'templates') { S.setTab = 'templates'; S.view = 'settings'; }
     if (S.view === 'site' || S.view === 'password') { S.setTab = S.view === 'site' ? 'site' : 'personal'; S.view = 'settings'; }
     if (S.view === 'settings') return viewSettings(main);
     if (S.view === 'review') return S.rvOpen ? viewReviewForm(main) : viewReviewList(main);
@@ -1235,14 +1235,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
   /* ---------- 設定：個人設定（所有角色）與網站設定（PIC） ---------- */
   function viewSettings(main) {
     var isPic = S.me.Role === 'PIC', isAdmin = !!S.me.IsAdmin;
-    var tabs = ['personal'].concat(isPic ? ['site'] : []).concat(isAdmin ? ['program', 'terms', 'texts', 'modules', 'feedback'] : []);
+    var tabs = ['personal'].concat(isPic ? ['site', 'templates'] : []).concat(isAdmin ? ['program', 'terms', 'texts', 'modules', 'feedback'] : []);
     var tab = tabs.indexOf(S.setTab) >= 0 ? S.setTab : 'personal';
     main.innerHTML = '<div class="page-head"><h1>' + esc(t('nav.settings')) + '</h1></div>' +
       (tabs.length > 1 ? '<div class="tabs">' + tabs.map(function (k) {
-        return '<button class="tab' + (tab === k ? ' active' : '') + '" data-act="set-tab" data-tab="' + k + '">' + esc(t('set.tab.' + k)) + '</button>';
+        return '<button class="tab' + (tab === k ? ' active' : '') + '" data-act="set-tab" data-tab="' + k + '">' + esc(k === 'templates' ? t('nav.templates') : t('set.tab.' + k)) + '</button>';
       }).join('') + '</div>' : '') +
       '<div id="set-body"></div>';
     if (tab === 'site') return viewSite($('#set-body'));
+    if (tab === 'templates') return viewTemplates($('#set-body'));
     if (tab === 'feedback') return viewFeedbackAdmin($('#set-body'));
     if (tab === 'program') return viewPmProgram($('#set-body'));
     if (tab === 'terms') return viewPmTerms($('#set-body'));
@@ -4033,7 +4034,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
   var MAILTO_MAX = 1900;
 
   function viewTemplates(main) {
-    main.innerHTML = '<div class="page-head"><h1>' + esc(t('nav.templates')) + '</h1><button class="btn btn-sm" data-act="tpl-new">+ ' + esc(t('tpl.add')) + '</button></div>' +
+    main.innerHTML = '<div class="toolbar" style="justify-content:flex-end"><button class="btn btn-sm" data-act="tpl-new">+ ' + esc(t('tpl.add')) + '</button></div>' +
       '<div id="tp-body"><div class="empty"><div class="spinner" style="margin:0 auto"></div></div></div>';
     swr('tpl.list', {}, function (d) { S.tpl = d; drawTemplates(); },
       function (e) { $('#tp-body').innerHTML = '<div class="card">' + esc(errMsg(e)) + '</div>'; });
@@ -4110,7 +4111,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     var body = '<div class="toolbar"><label>' + esc(t('nt.template')) + '</label><select id="nt-tpl">' + (d.templates.length ? d.templates.map(function (x) {
         return '<option value="' + esc(x.TemplateID) + '"' + (x.TemplateID === d.tpl ? ' selected' : '') + '>' + esc(x.Name) + '</option>'; }).join('') :
         '<option value="">' + esc(t('tpl.none')) + '</option>') + '</select>' +
-        (d.lastSent ? '<span class="small muted">' + esc(t('nt.last_sent', { at: shortTime(d.lastSent.at), who: d.lastSent.by })) + '</span>' : '') + '</div>' +
+        (d.lastSent ? '<span class="small muted">' + esc(t('nt.last_sent', { at: shortTime(d.lastSent.at), who: d.lastSent.by })) + '</span>' : '') +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="tpl-manage">' + esc(t('nav.templates')) + '</button></div>' +
       '<p class="hint">' + esc(t('nt.startups', { n: d.startups.length })) + esc(d.startups.map(function (s) { return s.Name; }).join(', ')) + '</p>' +
       (noMail.length ? '<div class="note-warn">' + esc(t('nt.no_email_list')) + esc(noMail.join(', ')) + '</div>' : '') +
       '<div class="nt-card"><div class="nt-grid">' +
@@ -4859,6 +4861,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     },
     'sub-cell': function (el) { S.sub.back = el.dataset.back || ''; openSubCell(el.dataset.sid, el.dataset.item); },
     'set-tab': function (el) { S.setTab = el.dataset.tab; renderView(); },
+    'tpl-manage': function () { closeModal(); S.setTab = 'templates'; S.view = 'settings'; renderShell(); },
     'wa-open': function () { S.wa = { msg: {} }; openWaModal(); },
     'wa-toggle': function (el) { S.wa.open = S.wa.open === el.dataset.sid ? '' : el.dataset.sid; openWaModal(); },
     'wa-copy': function (el) { copyText(waCurrent(el.dataset.sid)); },
