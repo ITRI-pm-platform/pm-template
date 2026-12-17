@@ -742,7 +742,7 @@ tr.clickable{cursor:pointer}tr.clickable:hover td{background:#fafcff}
         '<section class="login-intro">' +
           '<div class="hero-brand">' + logoHtml() + '<div class="hero-org">' + esc(progOrg()) + '</div></div>' +
           '<div class="hero-copy"><div class="hero-eyebrow">' + esc(t('app.subtitle')) + '</div><div class="hero-title">' + esc(progName()) + '</div><div class="hero-sub">' + esc(t('login.hero')) + '</div></div>' +
-          '<div class="hero-foot">' + '<span class="chevrons"><i></i><i></i><i></i><i></i></span>' + '<span>' + (progOrg() ? esc(progOrg()) + ' &middot; ' : '') + esc(document.body.dataset.version || '') + '</span></div>' +
+          '<div class="hero-foot">' + '<span class="chevrons"><i></i><i></i><i></i><i></i></span>' + '<span>' + esc([progOrg(), document.body.dataset.version || ''].filter(Boolean).join(' \u00b7 ')) + '</span></div>' +
         '</section>' +
         '<section class="login-panel">' +
           '<div class="login-lang"><button class="btn btn-ghost btn-sm" data-act="lang">' + esc(t('lang.switch')) + '</button></div>' +
