@@ -876,6 +876,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
     }).join('');
     $('#app').innerHTML = guestTopbar() +
       '<div class="layout"><nav class="sidenav">' + nav + '</nav><main id="main"></main>' + pmFooterHtml() + '</div>';
+    pushNav();
     var main = $('#main');
     if (GUEST_OPEN.indexOf(S.view) < 0) return guestLocked(main);
     main.innerHTML = '<div class="empty"><div class="spinner" style="margin:0 auto"></div></div>';
